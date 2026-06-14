@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "KaJUANTabay",
+    "slug": "mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.png",
+    "scheme": "kajuantabay",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kajuantabay.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "KaJUANTabay uses your location to show nearby PUVs and plan routes.",
+        "NSCameraUsageDescription": "KaJUANTabay uses your camera to scan fuel station QR codes."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#15183d"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.kajuantabay.app"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#15183d",
+          "dark": {
+            "backgroundColor": "#15183d"
+          }
+        }
+      ],
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "KaJUANTabay uses your location to show nearby PUVs and plan routes."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "KaJUANTabay uses your camera to scan fuel station QR codes."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "56de6716-319e-4921-ba73-c1b4e3e8ce0c"
+      }
+    }
+  }
+}

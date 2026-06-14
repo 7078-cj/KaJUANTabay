@@ -1,0 +1,112 @@
+{
+  "notifications": [
+    {
+      "id": "n-001",
+      "title": "PUV Approaching",
+      "titleTl": "May Paparating na PUV",
+      "body": "Genesis Transport unit PVA-102 is 3 minutes away from your GPS location.",
+      "bodyTl": "Ang Genesis Transport na PVA-102 ay 3 minuto na lang mula sa iyong GPS location.",
+      "time": "2 min ago",
+      "timeTl": "2 min ang nakalipas",
+      "read": false,
+      "icon": "directions-bus",
+      "roles": ["commuter"]
+    },
+    {
+      "id": "n-002",
+      "title": "Route Update",
+      "titleTl": "Update sa Ruta",
+      "body": "Moderate traffic detected on your planned route to Rockwell Center.",
+      "bodyTl": "May katamtamang trapiko sa iyong planong ruta papuntang Rockwell Center.",
+      "time": "15 min ago",
+      "timeTl": "15 min ang nakalipas",
+      "read": false,
+      "icon": "traffic",
+      "roles": ["commuter"]
+    },
+    {
+      "id": "n-003",
+      "title": "JuanPoints Earned",
+      "titleTl": "Nakakuha ng JuanPoints",
+      "body": "You earned 25 JuanPoints from your last trip. Keep riding!",
+      "bodyTl": "Nakakuha ka ng 25 JuanPoints mula sa huling biyahe. Tuloy lang!",
+      "time": "1 hr ago",
+      "timeTl": "1 oras ang nakalipas",
+      "read": true,
+      "icon": "stars",
+      "roles": ["commuter"]
+    },
+    {
+      "id": "n-004",
+      "title": "Passenger Alert",
+      "titleTl": "Alerto ng Pasahero",
+      "body": "Assistance mode request nearby — 1 PWD passenger waiting at your route.",
+      "bodyTl": "May assistance mode request malapit — 1 PWD na pasahero ang naghihintay sa ruta mo.",
+      "time": "5 min ago",
+      "timeTl": "5 min ang nakalipas",
+      "read": false,
+      "icon": "accessible",
+      "roles": ["superjuan"]
+    },
+    {
+      "id": "n-005",
+      "title": "Fuel Credit Reminder",
+      "titleTl": "Paalala sa Fuel Credit",
+      "body": "Company fuel credit is at 35% — scan QR at partner stations to top up.",
+      "bodyTl": "Ang company fuel credit ay nasa 35% — mag-scan ng QR sa partner stations para mag-top up.",
+      "time": "30 min ago",
+      "timeTl": "30 min ang nakalipas",
+      "read": false,
+      "icon": "local-gas-station",
+      "roles": ["superjuan"]
+    },
+    {
+      "id": "n-006",
+      "title": "Shift Summary",
+      "titleTl": "Buod ng Shift",
+      "body": "12 rides completed today. Earnings: ₱1,240. Great work, KaJuander!",
+      "bodyTl": "12 biyahe ngayong araw. Kita: ₱1,240. Magaling, KaJuander!",
+      "time": "3 hr ago",
+      "timeTl": "3 oras ang nakalipas",
+      "read": true,
+      "icon": "payments",
+      "roles": ["superjuan"]
+    },
+    {
+      "id": "n-007",
+      "title": "Fleet Delay Alert",
+      "titleTl": "Alerto sa Delay ng Fleet",
+      "body": "PUV-003 is 18 min behind schedule on EDSA Segment near Buendia.",
+      "bodyTl": "Ang PUV-003 ay 18 min na late sa EDSA Segment malapit sa Buendia.",
+      "time": "8 min ago",
+      "timeTl": "8 min ang nakalipas",
+      "read": false,
+      "icon": "warning",
+      "roles": ["operator"]
+    },
+    {
+      "id": "n-008",
+      "title": "Compliance Due",
+      "titleTl": "Due ang Compliance",
+      "body": "Monthly safety audit documents are due in 3 days. Review in Compliance tab.",
+      "bodyTl": "Ang buwanang safety audit documents ay due sa 3 araw. Tingnan sa Compliance tab.",
+      "time": "1 hr ago",
+      "timeTl": "1 oras ang nakalipas",
+      "read": false,
+      "icon": "fact-check",
+      "roles": ["operator"]
+    },
+    {
+      "id": "n-009",
+      "title": "Treasury Update",
+      "titleTl": "Update sa Treasury",
+      "body": "Weekly revenue up 12%. JuanPoints vault synced successfully.",
+      "bodyTl": "Tumaas ng 12% ang lingguhang kita. Matagumpay na na-sync ang JuanPoints vault.",
+      "time": "4 hr ago",
+      "timeTl": "4 oras ang nakalipas",
+      "read": true,
+      "icon": "account-balance",
+      "roles": ["operator"]
+    }
+  ]
+}

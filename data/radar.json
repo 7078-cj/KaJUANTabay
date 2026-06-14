@@ -1,0 +1,51 @@
+{
+  "searchPlaceholder": "Where to, KaJuander?",
+  "quickDestinations": [
+    "Apalit Market",
+    "San Fernando",
+    "Angeles City",
+    "Manila (NLEX)",
+    "Mapua Makati",
+    "Ayala Ave",
+    "Rockwell",
+    "BGC"
+  ],
+  "stats": {
+    "arrival": "-- min",
+    "puvsNear": "4 Active",
+    "fareEst": "₱13.00"
+  },
+  "assistanceMode": {
+    "title": "Assistance Mode",
+    "description": "Notify PUVs you need a lift"
+  },
+  "regions": [
+    {
+      "id": "central_luzon",
+      "label": "Central Luzon",
+      "defaultAnchor": "Apalit Bus Terminal, Pampanga",
+      "quickDestinations": [
+        "Apalit Market",
+        "Apalit Municipal Hall",
+        "San Fernando",
+        "Angeles City",
+        "Clark Airport",
+        "Tarlac City",
+        "Cabanatuan"
+      ],
+      "fareEst": "₱13.00"
+    },
+    {
+      "id": "metro_manila",
+      "label": "Metro Manila",
+      "defaultAnchor": "Mapua University Makati",
+      "quickDestinations": [
+        "Mapua Makati",
+        "Ayala Ave",
+        "Rockwell",
+        "BGC"
+      ],
+      "fareEst": "₱15.00"
+    }
+  ]
+}

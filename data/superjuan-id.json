@@ -1,0 +1,15 @@
+{
+  "name": "Juan Dela Cruz",
+  "idNumber": "SJ-2024-8888",
+  "plateNumber": "ABC 1234",
+  "verified": true,
+  "trustScore": 4.9,
+  "topDriver": true,
+  "topDriverLabel": "Top 5% Driver",
+  "company": "Central Luzon Transport Authority",
+  "headerTitle": "Official Transport Partner",
+  "quickActions": [
+    { "label": "Safety Center", "icon": "shield", "description": "Report incidents & SOS", "color": "#4caf50" },
+    { "label": "Support", "icon": "support-agent", "description": "24/7 driver assistance", "color": "#c1c3f2" }
+  ]
+}

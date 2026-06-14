@@ -1,0 +1,49 @@
+{
+  "overview": [
+    { "label": "On Road", "value": 12, "color": "#4caf50" },
+    { "label": "Idle", "value": 3, "color": "#ffc107" },
+    { "label": "Loading", "value": 2, "color": "#c1c3f2" },
+    { "label": "Off Duty", "value": 4, "color": "#d32f2f" }
+  ],
+  "alerts": [
+    { "id": 1, "message": "DELAY ALERT: PUV-003 (Dela Cruz) is 18 min behind schedule on EDSA Segment. Road congestion near Buendia.", "severity": "warning" },
+    { "id": 2, "message": "DELAY ALERT: CLZ-303 (Bautista) is 12 min behind on Apalit → Angeles route. Heavy traffic near NLEX Apalit ramp.", "severity": "warning" }
+  ],
+  "selectedDriver": {
+    "id": "PUV-001",
+    "name": "R. Reyes",
+    "plate": "PUV-001",
+    "status": "On Road",
+    "statusColor": "#4caf50",
+    "speed": "72 km/h",
+    "route": "NLEX Seg 1",
+    "passengers": "14 / 18",
+    "progress": 82,
+    "region": "Metro Manila"
+  },
+  "centralLuzonFleet": {
+    "overview": [
+      { "label": "On Road", "value": 4, "color": "#4caf50" },
+      { "label": "Idle",    "value": 2, "color": "#ffc107" },
+      { "label": "Loading", "value": 1, "color": "#c1c3f2" },
+      { "label": "Off Duty","value": 3, "color": "#d32f2f" }
+    ],
+    "alerts": [
+      { "id": 1, "message": "DELAY ALERT: CLZ-303 (Bautista) is 12 min behind on Apalit → Angeles route. Heavy traffic near NLEX Apalit ramp.", "severity": "warning" },
+      { "id": 2, "message": "INFO: CLZ-101 (Manalo) — Apalit → San Fernando route — ON SCHEDULE.", "severity": "info" }
+    ],
+    "selectedDriver": {
+      "id": "CLZ-101",
+      "name": "D. Manalo",
+      "plate": "CLZ-101",
+      "status": "On Road",
+      "statusColor": "#4caf50",
+      "speed": "65 km/h",
+      "route": "Apalit → San Fernando",
+      "passengers": "16/22",
+      "progress": 48,
+      "region": "Central Luzon",
+      "terminal": "Apalit Bus Terminal"
+    }
+  }
+}

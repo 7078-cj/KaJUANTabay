@@ -1,0 +1,17 @@
+{
+  "isOnline": true,
+  "metrics": [
+    { "label": "Active Passengers", "value": "142", "icon": "groups", "color": "#ffc107", "highlight": false },
+    { "label": "Traffic Status", "value": "Moderate", "icon": "traffic", "color": "#ff6b35", "highlight": false },
+    { "label": "Earnings Today", "value": "₱1,240", "icon": "payments", "color": "#ffffff", "highlight": true },
+    { "label": "Total Rides", "value": "12", "icon": "route", "color": "#c1c3f2", "highlight": false },
+    { "label": "Acceptance", "value": "98%", "icon": "thumb-up", "color": "#4caf50", "highlight": false }
+  ],
+  "legend": [
+    { "label": "You", "color": "#e53935" },
+    { "label": "Passenger", "color": "#90caf9" },
+    { "label": "PWD priority", "color": "#ffc107" }
+  ],
+  "passengerCount": 8,
+  "pwdCount": 2
+}

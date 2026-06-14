@@ -1,0 +1,16 @@
+{
+  "balance": 12450,
+  "verified": true,
+  "savePoints": 2840,
+  "savePointsNote": "+120 pts from last trip",
+  "gasolinaPoints": 4720,
+  "gasolinaTier": "Gold Tier",
+  "rewardsFrom": "Gold — 4,720 pts",
+  "rewardsTo": "Platinum 5,000",
+  "rewardsProgress": 94.4,
+  "metrics": [
+    { "label": "Trips", "value": "47.2" },
+    { "label": "Streak", "value": "12" },
+    { "label": "Saved", "value": "₱320" }
+  ]
+}

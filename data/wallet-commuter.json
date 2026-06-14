@@ -1,0 +1,12 @@
+{
+  "balance": 12450,
+  "points": 2840,
+  "rewards": 4720,
+  "rewardsProgress": 75,
+  "pointsProgress": 65,
+  "transactions": [
+    { "id": "1", "title": "Victory Liner - SM Clark", "amount": -120, "date": "Today, 10:30 AM", "type": "debit" },
+    { "id": "2", "title": "Cash In - GCash", "amount": 5000, "date": "Yesterday, 5:12 PM", "type": "credit" },
+    { "id": "3", "title": "Shell San Fernando", "amount": -1500, "date": "22 Oct, 11:00 AM", "type": "debit" }
+  ]
+}

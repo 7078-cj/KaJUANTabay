@@ -1,0 +1,17 @@
+{
+  "score": 82,
+  "openIssues": 5,
+  "overdueTasks": 2,
+  "nextAudit": "12",
+  "items": [
+    { "id": 1, "title": "Data Privacy Act", "subtitle": "NPC Registration 2036", "status": "compliant", "icon": "shield" },
+    { "id": 2, "title": "DTI/SEC Registration", "subtitle": "Entity Status: Active", "status": "compliant", "icon": "business" },
+    { "id": 3, "title": "BIR CAS Accreditation", "subtitle": "Electronic Invoicing", "status": "compliant", "icon": "receipt-long" },
+    { "id": 4, "title": "LTFRB Franchise", "subtitle": "Renewal in 45 Days", "status": "review", "icon": "directions-bus" }
+  ],
+  "transactions": [
+    { "id": 1, "label": "Fuel Allocation - Week 24", "amount": -45000, "date": "Jun 10" },
+    { "id": 2, "label": "Fare Collection Deposit", "amount": 128500, "date": "Jun 09" },
+    { "id": 3, "label": "Maintenance Reserve", "amount": -12000, "date": "Jun 08" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "greeting": "Welcome, Juan!",
+  "description": "Empowering commuters, drivers, and operators across the network with safe and dignified transport.",
+  "sectionTitle": "Choose Your Dashboard",
+  "roles": [
+    {
+      "id": "commuter",
+      "number": "01",
+      "title": "KaJuander Dashboard",
+      "description": "Commuters & Riders",
+      "route": "/login/commuter"
+    },
+    {
+      "id": "driver",
+      "number": "02",
+      "title": "SuperJuan Dashboard",
+      "description": "Drivers & Conductors",
+      "route": "/login/superjuan"
+    },
+    {
+      "id": "operator",
+      "number": "03",
+      "title": "Partner Dashboard",
+      "description": "Transport Operators",
+      "route": "/login/partner"
+    }
+  ],
+  "supportPrefix": "Need help?",
+  "supportLink": "Contact Support"
+}

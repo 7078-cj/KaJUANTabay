@@ -1,0 +1,53 @@
+{
+  "region": "Central Luzon Operations — Apalit, Pampanga",
+  "summary": [
+    { "id": "on-road", "label": "On-Road", "value": 58, "icon": "directions-bus", "filter": "ON_ROAD", "badge": "LIVE", "accent": "#4caf50" },
+    { "id": "active", "label": "Active Shifts", "value": 74, "icon": "schedule", "filter": "ACTIVE", "accent": "#c1c3f2" },
+    { "id": "late", "label": "Late / Tardy", "value": 6, "icon": "warning", "filter": "LATE", "accent": "#ffc107" },
+    { "id": "absent", "label": "Absent", "value": 3, "icon": "person-off", "filter": "ABSENT", "accent": "#d32f2f" }
+  ],
+  "attendanceChart": [
+    { "day": "8AM", "value": 45 },
+    { "day": "9AM", "value": 62 },
+    { "day": "10AM", "value": 70 },
+    { "day": "11AM", "value": 68 },
+    { "day": "12PM", "value": 60 },
+    { "day": "1PM", "value": 55 },
+    { "day": "2PM", "value": 58 },
+    { "day": "3PM", "value": 52 },
+    { "day": "4PM", "value": 47 }
+  ],
+  "drivers": [
+    { "id": 6,  "name": "Dante Manalo",   "plate": "CLZ-101", "status": "ON_ROAD", "shift": "AM", "route": "Apalit → San Fernando",  "checkIn": "5:45 AM", "terminal": "Apalit Bus Terminal" },
+    { "id": 7,  "name": "Rodel Reyes",    "plate": "CLZ-202", "status": "ACTIVE",  "shift": "AM", "route": "Apalit → Manila (NLEX)", "checkIn": "5:50 AM", "terminal": "Apalit Bus Terminal" },
+    { "id": 8,  "name": "Totoy Bautista", "plate": "CLZ-303", "status": "LATE",    "shift": "AM", "route": "Apalit → Angeles City",  "checkIn": "6:22 AM", "terminal": "Apalit Bus Terminal" },
+    { "id": 9,  "name": "Ferdie Cruz",    "plate": "CLZ-404", "status": "ACTIVE",  "shift": "AM", "route": "Apalit → Tarlac",         "checkIn": "5:55 AM", "terminal": "Apalit Bus Terminal" },
+    { "id": 10, "name": "Nestor Lacap",   "plate": "CLZ-505", "status": "ABSENT",  "shift": "AM", "route": "Apalit → Cabanatuan",     "checkIn": "—",       "terminal": "Apalit Bus Terminal" }
+  ],
+  "metroRoster": {
+    "region": "Metro Manila Operations",
+    "summary": [
+      { "id": "on-road", "label": "On-Road",       "value": 142, "icon": "directions-bus", "filter": "ON_ROAD", "badge": "LIVE", "accent": "#4caf50" },
+      { "id": "active",  "label": "Active Shifts",  "value": 186, "icon": "schedule",       "filter": "ACTIVE",  "accent": "#c1c3f2" },
+      { "id": "late",    "label": "Late / Tardy",   "value": 14,  "icon": "warning",         "filter": "LATE",    "accent": "#ffc107" },
+      { "id": "absent",  "label": "Absent",         "value": 10,  "icon": "person-off",      "filter": "ABSENT",  "accent": "#d32f2f" }
+    ],
+    "attendanceChart": [
+      { "day": "8AM",  "value": 72 },
+      { "day": "9AM",  "value": 88 },
+      { "day": "10AM", "value": 95 },
+      { "day": "11AM", "value": 90 },
+      { "day": "12PM", "value": 85 },
+      { "day": "1PM",  "value": 78 },
+      { "day": "2PM",  "value": 82 },
+      { "day": "3PM",  "value": 76 },
+      { "day": "4PM",  "value": 68 }
+    ],
+    "drivers": [
+      { "id": 1, "name": "Manny Reyes",  "plate": "PUV-001", "status": "ON_ROAD", "shift": "AM", "route": "Mapua → Ayala",     "checkIn": "5:58 AM" },
+      { "id": 2, "name": "Carlo Santos", "plate": "PUV-002", "status": "ACTIVE",  "shift": "AM", "route": "Mapua → BGC",       "checkIn": "6:02 AM" },
+      { "id": 3, "name": "Roland Cruz",  "plate": "PUV-003", "status": "LATE",    "shift": "AM", "route": "Mapua → Rockwell",  "checkIn": "6:18 AM" },
+      { "id": 4, "name": "Jun Mendoza",  "plate": "PUV-004", "status": "ABSENT",  "shift": "AM", "route": "Mapua → Guadalupe", "checkIn": "—" }
+    ]
+  }
+}

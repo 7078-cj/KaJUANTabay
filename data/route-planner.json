@@ -1,0 +1,108 @@
+{
+  "networkLabel": "Central Luzon & Metro Manila Network",
+  "title": "JuanRoute Planner",
+  "description": "Find optimal PUV routes across the metro and Central Luzon with real-time fare estimates.",
+  "departure": "Apalit Bus Terminal, Pampanga",
+  "destination": "",
+  "destinationPlaceholder": "Search Destination...",
+  "totalDuration": "90 min total (to Manila)",
+  "legs": [
+    {
+      "id": 1,
+      "tag": "LEG 01",
+      "route": "Route: McArthur Highway Local",
+      "detail": "Board at Apalit Bus Terminal (Bay 1)",
+      "duration": "~10 min",
+      "location": "Apalit Terminal",
+      "crowd": "Low crowd",
+      "active": true,
+      "region": "Central Luzon"
+    },
+    {
+      "id": 2,
+      "tag": "TRANSFER",
+      "route": "3 MIN WALK",
+      "detail": "Transfer at San Fernando Overpass Terminal",
+      "duration": "~3 min",
+      "location": "San Fernando",
+      "crowd": "Moderate",
+      "active": false,
+      "region": "Central Luzon"
+    },
+    {
+      "id": 3,
+      "tag": "LEG 02",
+      "route": "Route: NLEX Express (San Fernando → Balintawak)",
+      "detail": "Board Five Star / Victory Liner at NLEX ramp",
+      "duration": "~55 min",
+      "location": "NLEX",
+      "crowd": "Low crowd",
+      "active": false,
+      "region": "Expressway"
+    },
+    {
+      "id": 4,
+      "tag": "TRANSFER",
+      "route": "5 MIN WALK",
+      "detail": "Transfer at Balintawak Terminal",
+      "duration": "~5 min",
+      "location": "Balintawak",
+      "crowd": "High crowd",
+      "active": false,
+      "region": "Metro Manila"
+    },
+    {
+      "id": 5,
+      "tag": "LEG 03",
+      "route": "Route: EDSA / Ayala Express",
+      "detail": "Board Cubao–Ayala PUV at Balintawak",
+      "duration": "~17 min",
+      "location": "EDSA",
+      "crowd": "Moderate",
+      "active": false,
+      "region": "Metro Manila"
+    }
+  ],
+  "intraApalit": [
+    {
+      "id": "A1",
+      "tag": "LOCAL 01",
+      "route": "Route: Apalit Poblacion Loop",
+      "detail": "Apalit Market → Municipal Hall → Chapel",
+      "duration": "~12 min",
+      "fare": 13,
+      "crowd": "Low crowd",
+      "region": "Central Luzon"
+    },
+    {
+      "id": "A2",
+      "tag": "LOCAL 02",
+      "route": "Route: Apalit → Minalin",
+      "detail": "Apalit Terminal → Minalin Town Proper",
+      "duration": "~18 min",
+      "fare": 15,
+      "crowd": "Low crowd",
+      "region": "Central Luzon"
+    },
+    {
+      "id": "A3",
+      "tag": "LOCAL 03",
+      "route": "Route: Apalit → Sto. Tomas",
+      "detail": "Apalit Terminal → Sto. Tomas, Pampanga",
+      "duration": "~20 min",
+      "fare": 15,
+      "crowd": "Low crowd",
+      "region": "Central Luzon"
+    }
+  ],
+  "fareMatrix": {
+    "standard": 15,
+    "student": 12,
+    "pwd": 12,
+    "senior": 12,
+    "apalitToSanFernando": { "standard": 25, "student": 20, "pwd": 20, "senior": 20 },
+    "apalitToAngeles": { "standard": 45, "student": 36, "pwd": 36, "senior": 36 },
+    "apalitToManila": { "standard": 180, "student": 144, "pwd": 144, "senior": 144 },
+    "apalitToTarlac": { "standard": 90, "student": 72, "pwd": 72, "senior": 72 }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "anchor": {
+    "name": "Mapua University Makati",
+    "address": "G/F, Mapua University Bldg, 1191 Pablo Ocampo Sr. Ext, Makati City, Metro Manila",
+    "lat": 14.56235,
+    "lng": 121.02181,
+    "region": "Metro Manila"
+  },
+  "centralLuzon": {
+    "anchor": {
+      "name": "Apalit Bus Terminal",
+      "address": "McArthur Highway, Apalit, Pampanga 2016",
+      "lat": 14.95124,
+      "lng": 120.75502,
+      "region": "Central Luzon"
+    },
+    "hubs": [
+      {
+        "name": "Apalit Public Market",
+        "address": "Poblacion, Apalit, Pampanga",
+        "lat": 14.94972,
+        "lng": 120.75889,
+        "type": "market"
+      },
+      {
+        "name": "Apalit Municipal Hall",
+        "address": "San Juan, Apalit, Pampanga",
+        "lat": 14.94801,
+        "lng": 120.75731,
+        "type": "government"
+      },
+      {
+        "name": "San Fernando Overpass Terminal",
+        "address": "Jose Abad Santos Ave, City of San Fernando, Pampanga",
+        "lat": 15.02840,
+        "lng": 120.69120,
+        "type": "terminal"
+      },
+      {
+        "name": "NLEX Apalit Entry/Exit",
+        "address": "NLEX, Apalit, Pampanga",
+        "lat": 14.95600,
+        "lng": 120.74800,
+        "type": "expressway"
+      },
+      {
+        "name": "Clark International Airport",
+        "address": "Basa Air Base Rd, Mabalacat, Pampanga",
+        "lat": 15.18556,
+        "lng": 120.55972,
+        "type": "airport"
+      }
+    ]
+  }
+}

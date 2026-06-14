@@ -1,0 +1,26 @@
+{
+  "treasury": 2840150,
+  "growth": "+12.4% vs Last Month",
+  "fiscalPeriod": "Fiscal Period: June 2024",
+  "units": [
+    { "id": "C32-7742", "gross": 45200, "expenses": 12800, "net": 32400, "hub": "San Fernando, Pampanga Hub" },
+    { "id": "C32-7743", "gross": 38100, "expenses": 10200, "net": 27900 },
+    { "id": "C32-7744", "gross": 52800, "expenses": 15600, "net": 37200 }
+  ],
+  "chartPeriods": ["Weekly", "Monthly"],
+  "chartData": {
+    "Weekly": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "revenue": [6200, 7100, 6800, 9300, 8200, 7800, 9100],
+      "fuel": [800, 900, 750, 1000, 950, 880, 920]
+    },
+    "Monthly": {
+      "labels": ["W1", "W2", "W3", "W4"],
+      "revenue": [32000, 34000, 36000, 38000],
+      "fuel": [12000, 12500, 11800, 13000]
+    }
+  },
+  "juanPointsVault": 48200,
+  "fuelBudgetCap": 45000,
+  "fuelBudgetMax": 80000
+}

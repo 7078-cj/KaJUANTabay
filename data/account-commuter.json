@@ -1,0 +1,38 @@
+{
+  "name": "Maria Santos",
+  "greeting": "Mabuhay, KaJuander!",
+  "tagline": "Your safety & journey utility, boarding with KaJUANTabay.",
+  "membership": "Premium Member",
+  "badges": [
+    { "label": "Level 4 Voyager", "color": "purple", "icon": "public" },
+    { "label": "Verified Identity", "color": "orange", "icon": "verified" }
+  ],
+  "metrics": [
+    { "label": "Trips This Week", "value": "12" },
+    { "label": "Safety Score", "value": "4.9", "highlight": true },
+    { "label": "Total Journeys", "value": "83" }
+  ],
+  "sosTitle": "Regional SOS",
+  "emergencyConnect": {
+    "title": "Emergency Connect",
+    "description": "Instant link to Region 3 PNP and PDRRMO emergency response units."
+  },
+  "sosContacts": [
+    { "label": "PNP Region 3", "sublabel": "Local Authority", "icon": "shield" },
+    { "label": "PDRRMO Base", "sublabel": "Disaster Response", "icon": "local-shipping" },
+    { "label": "PNP NCR", "icon": "shield" },
+    { "label": "PDRRMO Base NCR", "icon": "apartment" }
+  ],
+  "fareMatrix": [
+    { "route": "Mapua Makati → Ayala Ave",       "standard": 15,  "discounted": 12 },
+    { "route": "Mapua Makati → Rockwell",         "standard": 18,  "discounted": 14 },
+    { "route": "Mapua Makati → BGC",              "standard": 25,  "discounted": 20 },
+    { "route": "Apalit → San Fernando",           "standard": 25,  "discounted": 20 },
+    { "route": "Apalit → Angeles City",           "standard": 45,  "discounted": 36 },
+    { "route": "Apalit → Manila (NLEX Express)",  "standard": 180, "discounted": 144 },
+    { "route": "Apalit → Tarlac City",            "standard": 90,  "discounted": 72 },
+    { "route": "Apalit → Clark Airport",          "standard": 70,  "discounted": 56 },
+    { "route": "Apalit Market → Municipal Hall",  "standard": 13,  "discounted": 10 }
+  ],
+  "vision": "To build a future where everyJuan is the priority for every road trip."
+}

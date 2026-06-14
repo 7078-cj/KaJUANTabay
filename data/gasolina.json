@@ -1,0 +1,16 @@
+{
+  "fuelCredit": { "balance": 4250, "used": 7750, "limit": 12000 },
+  "juanPoints": 2480,
+  "juanPointsTier": "Platinum",
+  "ecoTip": "Maintain 40kph to save 5% fuel",
+  "priceWatchLabel": "Price watch list",
+  "stations": [
+    { "id": 1, "name": "Petron Pablo Ocampo", "price": 63.15, "lat": 14.5618, "lng": 121.0205, "distance": "0.2 km", "region": "Metro Manila" },
+    { "id": 2, "name": "Shell Buendia", "price": 66.90, "lat": 14.5545, "lng": 121.0189, "distance": "0.9 km", "region": "Metro Manila" },
+    { "id": 3, "name": "Caltex Makati Ave", "price": 61.10, "lat": 14.5592, "lng": 121.0281, "distance": "1.1 km", "region": "Metro Manila" },
+    { "id": 4, "name": "Petron Apalit McArthur", "price": 60.45, "lat": 14.95180, "lng": 120.75490, "distance": "0.1 km", "region": "Central Luzon", "municipality": "Apalit, Pampanga" },
+    { "id": 5, "name": "Shell Apalit Poblacion", "price": 61.80, "lat": 14.94990, "lng": 120.75710, "distance": "0.3 km", "region": "Central Luzon", "municipality": "Apalit, Pampanga" },
+    { "id": 6, "name": "Caltex San Fernando North", "price": 59.95, "lat": 15.02510, "lng": 120.69420, "distance": "8.2 km", "region": "Central Luzon", "municipality": "San Fernando, Pampanga" },
+    { "id": 7, "name": "Cleanfuel Apalit Highway", "price": 58.70, "lat": 14.95350, "lng": 120.75280, "distance": "0.5 km", "region": "Central Luzon", "municipality": "Apalit, Pampanga" }
+  ]
+}

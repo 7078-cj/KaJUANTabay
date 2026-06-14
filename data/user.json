@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "usr-001",
+      "role": "commuter",
+      "name": "Ashley Castillo",
+      "email": "ashley@email.com",
+      "mobile": "09171234567",
+      "password": "password123",
+      "membership": "Gold KaJuander",
+      "location": {
+        "name": "Apalit, Pampanga",
+        "address": "Apalit, Pampanga, Philippines",
+        "lat": 14.9533,
+        "lng": 120.7686
+      }
+    },
+    {
+      "id": "usr-002",
+      "role": "superjuan",
+      "name": "Juan Dela Cruz",
+      "driverId": "SJ-2024-8888",
+      "pin": "123456",
+      "company": "Genesis Transport",
+      "plate": "PVA-102",
+      "verified": true
+    },
+    {
+      "id": "usr-003",
+      "role": "operator",
+      "name": "Genesis Transport Ops",
+      "email": "ops@genesis.ph",
+      "password": "partner123",
+      "twoFactorCode": "123456",
+      "company": "Genesis Transport"
+    }
+  ]
+}

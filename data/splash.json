@@ -1,0 +1,31 @@
+{
+  "tagline": "Sumakay nang may kaantabay",
+  "analyticsTitle": "Live Network Analytics",
+  "stats": [
+    { "label": "Active SuperJuans", "value": "1,312", "icon": "groups" },
+    { "label": "KaJuanders Served", "value": "452K+", "icon": "directions-car" },
+    { "label": "Total Social Impact", "value": "2.4M", "icon": "payments" }
+  ],
+  "cta": "Commute With Us",
+  "footer": "Let's go on board while keeping you safe!",
+  "regions": [
+    {
+      "id": "metro_manila",
+      "label": "Metro Manila",
+      "stats": [
+        { "label": "Active SuperJuans", "value": "1,248", "icon": "groups" },
+        { "label": "KaJuanders Served", "value": "452K+", "icon": "directions-car" },
+        { "label": "Social Impact",     "value": "2.4M",  "icon": "payments" }
+      ]
+    },
+    {
+      "id": "central_luzon",
+      "label": "Central Luzon — Apalit, Pampanga",
+      "stats": [
+        { "label": "Active SuperJuans", "value": "64",    "icon": "groups" },
+        { "label": "KaJuanders Served", "value": "18K+",  "icon": "directions-car" },
+        { "label": "Social Impact",     "value": "₱240K", "icon": "payments" }
+      ]
+    }
+  ]
+}

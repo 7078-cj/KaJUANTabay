@@ -1,0 +1,88 @@
+[
+  {
+    "name": "Mapua University Makati",
+    "address": "G/F, Mapua University Bldg, 1191 Pablo Ocampo Sr. Ext, Makati City",
+    "lat": 14.56235,
+    "lng": 121.02181
+  },
+  { "name": "PRC Makati", "lat": 14.55812, "lng": 121.01435 },
+  { "name": "Ayala Ave", "lat": 14.55845, "lng": 121.02782 },
+  { "name": "Buendia Ave", "lat": 14.55421, "lng": 121.01844 },
+  { "name": "Gil Puyat Ave", "lat": 14.56108, "lng": 121.02615 },
+  { "name": "Rockwell Center", "lat": 14.56542, "lng": 121.03867 },
+  { "name": "Guadalupe", "lat": 14.56633, "lng": 121.04512 },
+  { "name": "Century City", "lat": 14.56821, "lng": 121.03354 },
+  { "name": "BGC High Street", "lat": 14.55218, "lng": 121.05023 },
+  { "name": "Makati City Hall", "lat": 14.57012, "lng": 121.02745 },
+
+  {
+    "name": "Apalit Public Market",
+    "address": "Poblacion, Apalit, Pampanga",
+    "lat": 14.94972,
+    "lng": 120.75889,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Apalit Municipal Hall",
+    "address": "San Juan, Apalit, Pampanga",
+    "lat": 14.94801,
+    "lng": 120.75731,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Apalit Bus Terminal",
+    "address": "McArthur Highway, Apalit, Pampanga",
+    "lat": 14.95124,
+    "lng": 120.75502,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "SM City San Fernando",
+    "address": "Jose Abad Santos Ave, City of San Fernando, Pampanga",
+    "lat": 15.02840,
+    "lng": 120.69120,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Robinsons Starmills Pampanga",
+    "address": "Jose Abad Santos Ave, City of San Fernando, Pampanga",
+    "lat": 15.03050,
+    "lng": 120.68780,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Pampanga Provincial Capitol",
+    "address": "Sto. Rosario St, City of San Fernando, Pampanga",
+    "lat": 15.02670,
+    "lng": 120.69340,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Clark International Airport",
+    "address": "Basa Air Base Rd, Mabalacat, Pampanga",
+    "lat": 15.18556,
+    "lng": 120.55972,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Angeles City Terminal (Swagman)",
+    "address": "McArthur Highway, Angeles City, Pampanga",
+    "lat": 15.14973,
+    "lng": 120.58971,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Tarlac City Terminal",
+    "address": "Mc Arthur Highway, Tarlac City",
+    "lat": 15.48760,
+    "lng": 120.59620,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Cabanatuan Grand Terminal",
+    "address": "Maharlika Highway, Cabanatuan City, Nueva Ecija",
+    "lat": 15.48560,
+    "lng": 120.96790,
+    "region": "Central Luzon"
+  }
+]

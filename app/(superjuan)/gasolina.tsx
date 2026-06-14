@@ -1,0 +1,136 @@
+import { useMemo, useState } from "react";
+import { Alert, Pressable, Text, View } from "react-native";
+import { TabHeader } from "@/components/layout/TabHeader";
+import { ScreenContainer } from "@/components/layout/ScreenContainer";
+import { ScreenContent } from "@/components/layout/ScreenContent";
+import { GpsMapPlaceholder } from "@/components/map/GpsMapPlaceholder";
+import { LeafletMap } from "@/components/map/LeafletMap";
+import { QrScannerModal } from "@/components/scanner/QrScannerModal";
+import { Icon } from "@/components/ui/Icon";
+import gasolinaData from "@/data/gasolina.json";
+import { useUserLocation } from "@/hooks/useUserLocation";
+import { detectRegion, distanceFromUser, haversineKm, type LatLng } from "@/lib/geo";
+import { userMapMarker, toLatLng } from "@/lib/mapMarkers";
+import { colors } from "@/constants/theme";
+
+export default function GasolinaScreen() {
+  const { location, isGps, loading, error, refresh } = useUserLocation();
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const center = location ? toLatLng(location) : null;
+  const userPoint: LatLng | null = location ? toLatLng(location) : null;
+  const regionId = center ? detectRegion(center.lat, center.lng) : null;
+  const regionLabel = regionId === "central_luzon" ? "Central Luzon" : regionId === "metro_manila" ? "Metro Manila" : null;
+  const usedPct = Math.round((gasolinaData.fuelCredit.used / gasolinaData.fuelCredit.limit) * 100);
+
+  const stations = useMemo(() => {
+    if (!userPoint || !regionLabel) return [];
+    return gasolinaData.stations
+      .filter((s) => s.region === regionLabel)
+      .map((s) => ({
+        ...s,
+        distanceLabel: distanceFromUser(userPoint, { lat: s.lat, lng: s.lng }) ?? "—",
+      }))
+      .sort(
+        (a, b) =>
+          haversineKm(userPoint, { lat: a.lat, lng: a.lng }) -
+          haversineKm(userPoint, { lat: b.lat, lng: b.lng }),
+      );
+  }, [regionLabel, userPoint]);
+
+  const cheapestPrice = stations.length ? Math.min(...stations.map((s) => s.price)) : null;
+
+  const markers = useMemo(
+    () => [
+      ...userMapMarker(location),
+      ...stations.map((s) => ({
+        id: s.id,
+        lat: s.lat,
+        lng: s.lng,
+        type: "fuel" as const,
+        label: `₱${s.price.toFixed(2)}`,
+        highlighted: s.price === cheapestPrice,
+      })),
+    ],
+    [location, stations, cheapestPrice],
+  );
+
+  const handleScan = (data: string) => {
+    Alert.alert("QR Scanned", `Fuel credit applied for station: ${data}`, [{ text: "OK" }]);
+  };
+
+  return (
+    <ScreenContainer>
+      <TabHeader />
+      <ScreenContent className="pt-2 pb-6 w-full">
+        <View className="w-full relative mb-4">
+          {isGps && center ? (
+            <LeafletMap className="w-full h-56" center={center} markers={markers} zoom={14} userMarkerStyle="driver" />
+          ) : (
+            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className="w-full h-56" />
+          )}
+          <Pressable
+            onPress={() => setScannerOpen(true)}
+            className="absolute self-center bottom-4 bg-white rounded-2xl px-8 py-3.5 flex-row items-center gap-2 shadow-lg"
+          >
+            <Icon name="qr-code-scanner" color={colors.brandNavy} size={22} />
+            <Text className="text-brand-navy font-black text-sm tracking-wide">SCAN QR</Text>
+          </Pressable>
+        </View>
+
+        <View className="bg-surface-container-high rounded-2xl p-5 mb-4 border border-outline-variant/15">
+          <View className="flex-row items-center gap-2 mb-2">
+            <Icon name="local-gas-station" color={colors.primary} size={18} />
+            <Text className="text-on-surface-variant text-xs font-extrabold uppercase tracking-widest">Company Fuel Credit</Text>
+          </View>
+          <Text className="text-brand-orange text-4xl font-black">₱{gasolinaData.fuelCredit.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</Text>
+          <View className="h-2 bg-surface-container rounded-full mt-4 overflow-hidden">
+            <View className="h-full bg-brand-orange rounded-full" style={{ width: `${usedPct}%` }} />
+          </View>
+          <View className="flex-row justify-between mt-2">
+            <Text className="text-on-surface-variant text-sm">Used: ₱{gasolinaData.fuelCredit.used.toLocaleString()}</Text>
+            <Text className="text-on-surface-variant text-sm">Limit: ₱{gasolinaData.fuelCredit.limit.toLocaleString()}</Text>
+          </View>
+        </View>
+
+        <View className="flex-row gap-3 mb-4">
+          <View className="flex-1 bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
+            <Text className="text-on-surface-variant text-xs font-extrabold uppercase tracking-widest">JuanPoints</Text>
+            <Text className="text-white text-3xl font-black mt-2">{gasolinaData.juanPoints.toLocaleString()}</Text>
+            <View className="bg-primary-container self-start px-2.5 py-1 rounded-full mt-3">
+              <Text className="text-primary text-xs font-black uppercase">{gasolinaData.juanPointsTier}</Text>
+            </View>
+          </View>
+          <View className="flex-1 bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
+            <View className="flex-row items-center gap-1.5 mb-2">
+              <Icon name="eco" color={colors.brandOrange} size={16} />
+              <Text className="text-on-surface-variant text-xs font-extrabold uppercase tracking-widest">Eco-Tip</Text>
+            </View>
+            <Text className="text-on-surface text-sm leading-5">
+              Maintain 40kph to save <Text className="text-brand-orange font-bold">5% fuel</Text>
+            </Text>
+          </View>
+        </View>
+
+        <View className="flex-row justify-between items-center mb-3">
+          <Text className="text-white font-bold text-base">{gasolinaData.priceWatchLabel}</Text>
+          <Pressable>
+            <Text className="text-primary text-sm font-bold">View all</Text>
+          </Pressable>
+        </View>
+        {stations.map((station) => (
+          <View key={station.id} className="bg-surface-container-high rounded-xl p-4 mb-2 flex-row justify-between items-center border border-outline-variant/15">
+            <View className="flex-1 pr-3">
+              <Text className="text-white font-bold">{station.name}</Text>
+              <Text className="text-on-surface-variant text-xs mt-1">{station.distanceLabel}</Text>
+            </View>
+            <Text className={`font-black text-lg ${station.price === cheapestPrice ? "text-brand-orange" : "text-brand-green"}`}>
+              ₱{station.price.toFixed(2)}
+            </Text>
+          </View>
+        ))}
+      </ScreenContent>
+
+      <QrScannerModal visible={scannerOpen} onClose={() => setScannerOpen(false)} onScan={handleScan} />
+    </ScreenContainer>
+  );
+}
