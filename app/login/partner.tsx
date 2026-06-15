@@ -55,7 +55,7 @@ export default function PartnerLoginScreen() {
           <View className="w-full border-l-[3px] border-brand-gold pl-5">
             <Text className="text-white font-extrabold text-[26px] uppercase tracking-tight">{t("auth.partner.brand")}</Text>
             <Text className="text-brand-gold font-bold text-xl tracking-[0.12em] uppercase mt-1">{t("auth.partner.title")}</Text>
-            <Text className="text-white/45 text-[11px] font-bold uppercase tracking-[0.2em] mt-4 border-t border-white/10 pt-4">
+            <Text className="text-white/45 text-xs font-bold uppercase tracking-[0.2em] mt-4 border-t border-white/10 pt-4">
               {t("auth.partner.subtitle")}
             </Text>
           </View>
@@ -127,7 +127,7 @@ export default function PartnerLoginScreen() {
                   <Text className="text-white/45 text-xs shrink">{t("auth.partner.authAppHint")}</Text>
                 </View>
                 <Pressable className="border border-brand-gold/40 px-3 py-2 rounded-xl shrink-0">
-                  <Text className="text-brand-gold text-[11px] font-bold uppercase tracking-wider">
+                  <Text className="text-brand-gold text-xs font-bold uppercase tracking-wider">
                     {t("auth.partner.sendCode")}
                   </Text>
                 </Pressable>

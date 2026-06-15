@@ -21,10 +21,10 @@ export function WalletQuickActions({ actions }: WalletQuickActionsProps) {
         <Pressable
           key={action.key}
           onPress={action.onPress}
-          className="flex-1 bg-surface-container-high rounded-2xl border border-outline-variant/15 py-4 items-center gap-2 active:opacity-90"
+          className="flex-1 bg-surface-container-high rounded-2xl border border-outline-variant/15 py-5 min-h-[84px] items-center justify-center gap-2.5 active:opacity-90"
         >
-          <Icon name={action.icon} color={action.iconColor} size={24} />
-          <Text className="text-white font-bold text-sm">{action.label}</Text>
+          <Icon name={action.icon} color={action.iconColor} size={26} />
+          <Text className="text-white font-bold text-base">{action.label}</Text>
         </Pressable>
       ))}
     </View>

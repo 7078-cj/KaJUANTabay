@@ -13,7 +13,7 @@ export default function SuperJuanLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle,
-        tabBarLabelStyle: { fontSize: 10, fontWeight: "700", letterSpacing: 0.5, marginTop: -2 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5, marginTop: -2 },
         tabBarActiveTintColor: colors.brandOrange,
         tabBarInactiveTintColor: colors.onSurfaceVariant,
       }}

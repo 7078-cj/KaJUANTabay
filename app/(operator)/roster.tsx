@@ -57,7 +57,7 @@ export default function RosterScreen() {
                 <Icon name={card.icon as "directions-bus"} color={card.accent} size={20} />
                 {card.badge ? (
                   <View className="bg-brand-green/20 px-2 py-0.5 rounded-full">
-                    <Text className="text-brand-green text-[10px] font-black">{card.badge}</Text>
+                    <Text className="text-brand-green text-xs font-black">{card.badge}</Text>
                   </View>
                 ) : null}
               </View>
@@ -82,7 +82,7 @@ export default function RosterScreen() {
                     <View style={{ flex: 0.1, backgroundColor: colors.brandRed }} />
                   </View>
                 </View>
-                <Text className="text-on-surface-variant text-[10px] mt-1">{bar.day}</Text>
+                <Text className="text-on-surface-variant text-xs mt-1">{bar.day}</Text>
               </View>
             ))}
           </View>

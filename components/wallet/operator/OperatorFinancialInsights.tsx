@@ -23,11 +23,11 @@ export function OperatorFinancialInsights({
   onPeriodChange,
 }: OperatorFinancialInsightsProps) {
   return (
-    <View className="bg-surface-container-high rounded-2xl p-4 mb-4 border border-outline-variant/15">
+    <View className="bg-surface-container-high rounded-2xl p-5 mb-4 border border-outline-variant/15">
       <View className="flex-row justify-between items-start gap-3">
         <View className="flex-1">
-          <Text className="text-white font-black text-base">Financial Insights</Text>
-          <Text className="text-on-surface-variant text-xs mt-1">Monitoring operational spend efficiency</Text>
+          <Text className="text-white font-black text-lg">Financial Insights</Text>
+          <Text className="text-on-surface-variant text-sm mt-1">Monitoring operational spend efficiency</Text>
         </View>
         <View className="flex-row bg-[#1a1c1c] rounded-full p-1 border border-white/10">
           {periods.map((p) => {
@@ -36,11 +36,11 @@ export function OperatorFinancialInsights({
               <Pressable
                 key={p}
                 onPress={() => onPeriodChange(p as "WEEKLY" | "MONTHLY")}
-                className="px-3 py-1.5 rounded-full"
+                className="px-4 py-2.5 rounded-full min-h-[40px] justify-center"
                 style={{ backgroundColor: active ? "#3a3d42" : "transparent" }}
               >
                 <Text
-                  className={`text-[9px] font-black uppercase tracking-wider ${active ? "text-white" : "text-on-surface-variant"}`}
+                  className={`text-xs font-black uppercase tracking-wider ${active ? "text-white" : "text-on-surface-variant"}`}
                 >
                   {p}
                 </Text>

@@ -76,14 +76,14 @@ export function OperatorLineChart({
             className="absolute z-10 bg-[#2a2d32] border border-white/10 rounded-xl px-3 py-2.5"
             style={{ left: Math.max(0, tooltipLeft), top: 0, width: 128 }}
           >
-            <Text className="text-white text-[10px] font-black tracking-wider mb-2">{highlightDay}</Text>
-            <Text className="text-[9px] font-semibold leading-4">
+            <Text className="text-white text-xs font-black tracking-wider mb-2">{highlightDay}</Text>
+            <Text className="text-xs font-semibold leading-4">
               <Text className="text-white">NET REVENUE </Text>
               <Text style={{ color: REVENUE_COLOR }} className="font-bold">
                 ₱{revenue[highlightIndex].toLocaleString()}
               </Text>
             </Text>
-            <Text className="text-[9px] font-semibold leading-4 mt-0.5">
+            <Text className="text-xs font-semibold leading-4 mt-0.5">
               <Text className="text-white">FUEL SPEND </Text>
               <Text style={{ color: FUEL_COLOR }} className="font-bold">
                 ₱{fuel[highlightIndex].toLocaleString()}
@@ -172,7 +172,7 @@ export function OperatorLineChart({
           return (
             <View key={`${label}-${index}`} className="flex-1 items-center">
               <Text
-                className="text-[9px] font-bold"
+                className="text-xs font-bold"
                 style={{ color: highlighted ? REVENUE_COLOR : colors.onSurfaceVariant }}
               >
                 {label}
@@ -185,11 +185,11 @@ export function OperatorLineChart({
       <View className="flex-row gap-5 mt-3">
         <View className="flex-row items-center gap-1.5">
           <View className="w-2 h-2 rounded-full" style={{ backgroundColor: REVENUE_COLOR }} />
-          <Text className="text-on-surface-variant text-[11px]">Net Revenue</Text>
+          <Text className="text-on-surface-variant text-xs">Net Revenue</Text>
         </View>
         <View className="flex-row items-center gap-1.5">
           <View className="w-2 h-2 rounded-full" style={{ backgroundColor: FUEL_COLOR }} />
-          <Text className="text-on-surface-variant text-[11px]">Fuel Spend</Text>
+          <Text className="text-on-surface-variant text-xs">Fuel Spend</Text>
         </View>
       </View>
     </View>

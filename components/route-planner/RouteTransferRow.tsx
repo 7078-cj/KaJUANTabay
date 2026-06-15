@@ -9,7 +9,7 @@ export function RouteTransferRow({ label }: RouteTransferRowProps) {
 
   return (
     <View className="flex-row items-center justify-center my-3 px-2 w-full">
-      <Text className="text-[10px] font-bold tracking-[0.18em] uppercase text-on-surface-variant">
+      <Text className="text-xs font-bold tracking-[0.18em] uppercase text-on-surface-variant">
         {before}
         <Text className="text-brand-orange">TRANSFER</Text>
         {after}

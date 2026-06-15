@@ -25,22 +25,22 @@ export function OperatorFuelBudgetCard({ dailyCap, min, max }: OperatorFuelBudge
     >
       <View className="flex-row items-center gap-3 mb-5">
         <View
-          className="w-10 h-10 rounded-full items-center justify-center"
+          className="w-11 h-11 rounded-full items-center justify-center"
           style={{ backgroundColor: "rgba(193,195,242,0.12)" }}
         >
-          <Icon name="local-gas-station" color="#ffffff" size={20} />
+          <Icon name="local-gas-station" color="#ffffff" size={22} />
         </View>
-        <Text className="text-white font-black text-base flex-1">Fuel Budget Control</Text>
+        <Text className="text-white font-black text-lg flex-1">Fuel Budget Control</Text>
       </View>
 
       <View className="flex-row items-center justify-between gap-2 mb-4">
-        <Text className="text-on-surface-variant text-[10px] font-bold uppercase shrink-0">
+        <Text className="text-on-surface-variant text-xs font-bold uppercase shrink-0">
           Min: {formatK(min)}
         </Text>
         <Text className="text-white text-sm font-black text-center flex-1 px-1" numberOfLines={1}>
           DAILY CAP: ₱ {dailyCap.toLocaleString()}
         </Text>
-        <Text className="text-on-surface-variant text-[10px] font-bold uppercase shrink-0">
+        <Text className="text-on-surface-variant text-xs font-bold uppercase shrink-0">
           Max: {formatK(max)}
         </Text>
       </View>
@@ -62,13 +62,13 @@ export function OperatorFuelBudgetCard({ dailyCap, min, max }: OperatorFuelBudge
       </View>
 
       <Pressable className="mb-5 items-center">
-        <Text className="text-white text-[10px] font-bold uppercase tracking-[0.14em]">
+        <Text className="text-white text-xs font-bold uppercase tracking-[0.14em]">
           View Detailed Allocation &gt;
         </Text>
       </Pressable>
 
       <Pressable
-        className="w-full min-h-[50px] rounded-2xl items-center justify-center active:opacity-90 px-3"
+        className="w-full min-h-[60px] rounded-2xl items-center justify-center active:opacity-90 px-3"
         style={{ backgroundColor: colors.brandNavy, borderWidth: 1, borderColor: "rgba(255,255,255,0.25)" }}
       >
         <Text className="text-white font-bold text-sm text-center">Assign Specific Unit Budgets</Text>

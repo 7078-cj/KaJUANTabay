@@ -33,7 +33,7 @@ export default function SuperJuanWalletScreen() {
       <TabHeader />
       <ScreenContent className="pt-3 pb-6 w-full">
         <View className="bg-surface-container-high rounded-3xl p-5 mb-4 border border-outline-variant/15">
-          <Text className="text-on-surface-variant text-[11px] font-bold uppercase tracking-[0.2em]">
+          <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-[0.2em]">
             Total Balance
           </Text>
           <View className="flex-row items-center gap-3 mt-2 mb-5">
@@ -48,7 +48,7 @@ export default function SuperJuanWalletScreen() {
           </View>
           <Pressable
             onPress={openPayment}
-            className="w-full min-h-[52px] rounded-2xl border border-outline-variant/30 bg-surface-container flex-row items-center justify-center gap-2 active:opacity-90"
+            className="w-full min-h-[58px] rounded-2xl border border-outline-variant/30 bg-surface-container flex-row items-center justify-center gap-2 active:opacity-90"
           >
             <Icon name="south" color={colors.onSurface} size={22} />
             <Text className="text-white font-black text-sm tracking-wide">Withdraw</Text>
@@ -57,21 +57,21 @@ export default function SuperJuanWalletScreen() {
 
         <View className="flex-row gap-3 mb-4">
           <View className="flex-1 bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
-            <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Save Points</Text>
+            <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Save Points</Text>
             <Text className="text-primary text-2xl font-black mt-1">{walletData.savePoints.toLocaleString()} PTS</Text>
             <View className="h-1 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
               <View className="h-full bg-primary rounded-full" style={{ width: `${walletData.savePointsProgress}%` }} />
             </View>
-            <Text className="text-on-surface-variant text-[11px] mt-2">{walletData.savePointsNote}</Text>
+            <Text className="text-on-surface-variant text-xs mt-2">{walletData.savePointsNote}</Text>
           </View>
           <View className="flex-1 bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
             <View className="flex-row items-center justify-between gap-1">
-              <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest shrink">
+              <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-widest shrink">
                 GasolinaJuan
               </Text>
               <View className="flex-row items-center gap-0.5 bg-brand-gold/15 border border-brand-gold/30 rounded-full px-1.5 py-0.5 shrink-0">
                 <Icon name="workspace-premium" color={colors.brandGold} size={11} />
-                <Text className="text-brand-gold text-[9px] font-black">{walletData.gasolinaTier}</Text>
+                <Text className="text-brand-gold text-xs font-black">{walletData.gasolinaTier}</Text>
               </View>
             </View>
             <Text className="text-brand-orange text-2xl font-black mt-1">
@@ -80,7 +80,7 @@ export default function SuperJuanWalletScreen() {
             <View className="h-1 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
               <View className="h-full bg-brand-orange rounded-full" style={{ width: `${walletData.gasolinaProgress}%` }} />
             </View>
-            <Text className="text-on-surface-variant text-[11px] mt-2">{walletData.gasolinaNote}</Text>
+            <Text className="text-on-surface-variant text-xs mt-2">{walletData.gasolinaNote}</Text>
           </View>
         </View>
 
@@ -104,10 +104,10 @@ export default function SuperJuanWalletScreen() {
             <View className="h-full bg-brand-gold rounded-full" style={{ width: `${tierProgress}%` }} />
           </View>
           <View className="flex-row justify-between mt-1.5">
-            <Text className="text-on-surface-variant text-[10px] font-semibold">
+            <Text className="text-on-surface-variant text-xs font-semibold">
               {walletData.tier.current} {walletData.tier.rangeMin.toLocaleString()}
             </Text>
-            <Text className="text-on-surface-variant text-[10px] font-semibold">
+            <Text className="text-on-surface-variant text-xs font-semibold">
               {walletData.tier.next} {walletData.tier.rangeMax.toLocaleString()}
             </Text>
           </View>
@@ -118,7 +118,7 @@ export default function SuperJuanWalletScreen() {
                 className="flex-1 bg-surface-container rounded-xl p-3 border border-outline-variant/10 items-center"
               >
                 <Text className="text-white text-xl font-black">{m.value}</Text>
-                <Text className="text-on-surface-variant text-[10px] text-center mt-1 leading-4">{m.label}</Text>
+                <Text className="text-on-surface-variant text-xs text-center mt-1 leading-4">{m.label}</Text>
               </View>
             ))}
           </View>

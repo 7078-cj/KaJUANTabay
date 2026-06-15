@@ -1,8 +1,6 @@
-import { ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
+import { TabHeader } from "@/components/layout/TabHeader";
 import { FareMatrixCard } from "@/components/route-planner/FareMatrixCard";
 import { OptimalRouteHeader } from "@/components/route-planner/OptimalRouteHeader";
 import { PlannerHeader } from "@/components/route-planner/PlannerHeader";
@@ -11,12 +9,14 @@ import { RouteLegList } from "@/components/route-planner/RouteLegList";
 import { StartJourneyButton } from "@/components/route-planner/StartJourneyButton";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRoutePlanner } from "@/hooks/useRoutePlanner";
+import { ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function RoutePlannerScreen() {
   const { t } = useLanguage();
   const planner = useRoutePlanner();
   const insets = useSafeAreaInsets();
-  const bottomSpacer = 68 + Math.max(insets.bottom, 8) + 72;
+  const bottomSpacer = 74 + Math.max(insets.bottom, 8) + 80;
 
   return (
     <ScreenContainer scroll={false} bottomPadding={0}>

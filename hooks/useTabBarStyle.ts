@@ -10,7 +10,7 @@ type TabBarOptions = {
 };
 
 export function useTabBarStyle({
-  baseHeight = 68,
+  baseHeight = 74,
   backgroundColor = colors.surfaceContainerLow,
   borderTopColor = "rgba(255,255,255,0.05)",
 }: TabBarOptions = {}) {

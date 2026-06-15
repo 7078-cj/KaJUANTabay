@@ -22,7 +22,7 @@ export function DashboardRoleCard({ number, title, description, accent = "orange
   return (
     <Pressable
       onPress={onPress}
-      className="w-full bg-white/[0.06] rounded-2xl p-5 min-h-[100px] flex-row items-center border border-white/10 active:opacity-80"
+      className="w-full bg-white/[0.06] rounded-2xl p-6 min-h-[116px] flex-row items-center border border-white/10 active:opacity-80"
     >
       <View
         className="w-14 h-14 rounded-2xl bg-white/5 border items-center justify-center shrink-0"

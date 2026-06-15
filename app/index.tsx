@@ -24,18 +24,18 @@ export default function SplashScreen() {
         </View>
 
         <View className="w-full flex-1 justify-center gap-5 px-1">
-          <Text className="text-white/45 text-[11px] font-bold tracking-[0.25em] uppercase text-center">
+          <Text className="text-white/45 text-xs font-bold tracking-[0.25em] uppercase text-center">
             {t("splash.analyticsTitle")}
           </Text>
           <View className="w-full gap-4">
             {splashData.stats.map((stat, index) => (
               <View
                 key={stat.label}
-                className="w-full bg-white/[0.04] rounded-2xl p-5 min-h-[88px] flex-row items-center justify-between border border-white/10"
+                className="w-full bg-white/[0.04] rounded-2xl p-6 min-h-[100px] flex-row items-center justify-between border border-white/10"
               >
                 <View>
                   <Text className="text-white text-4xl font-black tracking-tight">{stat.value}</Text>
-                  <Text className="text-white/55 text-[11px] font-bold uppercase tracking-[0.18em] mt-2">
+                  <Text className="text-white/55 text-xs font-bold uppercase tracking-[0.18em] mt-2">
                     {t(statLabelKeys[index] ?? "splash.statSuperJuans")}
                   </Text>
                 </View>

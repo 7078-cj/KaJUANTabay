@@ -14,7 +14,7 @@ export function StartJourneyButton({
   label,
   onPress,
   disabled = false,
-  tabBarHeight = 68,
+  tabBarHeight = 74,
 }: StartJourneyButtonProps) {
   const insets = useSafeAreaInsets();
   const bottom = tabBarHeight + Math.max(insets.bottom, 8);
@@ -24,10 +24,10 @@ export function StartJourneyButton({
       <Pressable
         onPress={onPress}
         disabled={disabled}
-        className={`w-full min-h-[58px] rounded-2xl bg-white flex-row items-center justify-center gap-3 shadow-lg active:opacity-90 ${disabled ? "opacity-50" : ""}`}
+        className={`w-full min-h-[64px] rounded-2xl bg-white flex-row items-center justify-center gap-3 shadow-lg active:opacity-90 ${disabled ? "opacity-50" : ""}`}
       >
-        <Icon name="navigation" color={colors.brandNavy} size={22} />
-        <Text className="text-brand-navy font-black text-base tracking-[0.14em] uppercase">{label}</Text>
+        <Icon name="navigation" color={colors.brandNavy} size={24} />
+        <Text className="text-brand-navy font-black text-lg tracking-[0.14em] uppercase">{label}</Text>
       </Pressable>
     </View>
   );

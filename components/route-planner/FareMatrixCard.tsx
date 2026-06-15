@@ -24,7 +24,7 @@ function FareColumn({
 }) {
   return (
     <View className="flex-1 bg-surface-container rounded-xl p-4 border border-outline-variant/10">
-      <Text className="text-white text-[10px] font-bold uppercase tracking-wider">{label}</Text>
+      <Text className="text-white text-xs font-bold uppercase tracking-wider">{label}</Text>
       <Text className="text-3xl font-black mt-2" style={{ color: amountColor }}>
         {amount}
       </Text>
@@ -40,7 +40,7 @@ export function FareMatrixCard({ fare }: FareMatrixCardProps) {
         <View className="w-5 h-5 rounded-full bg-brand-gold items-center justify-center">
           <Icon name="check" color="#fff" size={12} />
         </View>
-        <Text className="text-white text-[10px] font-black tracking-wider uppercase">{fare.matrixLabel}</Text>
+        <Text className="text-white text-xs font-black tracking-wider uppercase">{fare.matrixLabel}</Text>
       </View>
 
       <View className="flex-row gap-3">
@@ -65,7 +65,7 @@ export function FareMatrixCard({ fare }: FareMatrixCardProps) {
         </View>
         <View className="flex-row items-center gap-1.5">
           <View className="w-2 h-2 rounded-full bg-brand-green" />
-          <Text className="text-white text-[10px] font-black uppercase tracking-wider">Live</Text>
+          <Text className="text-white text-xs font-black uppercase tracking-wider">Live</Text>
         </View>
       </View>
     </View>

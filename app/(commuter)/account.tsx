@@ -69,7 +69,7 @@ export default function CommuterAccountScreen() {
               >
                 {metric.value}
               </Text>
-              <Text className="text-[10px] font-black uppercase text-on-surface-variant mt-1 text-center px-1">{metric.label}</Text>
+              <Text className="text-xs font-black uppercase text-on-surface-variant mt-1 text-center px-1">{metric.label}</Text>
             </View>
           ))}
         </View>
@@ -87,7 +87,7 @@ export default function CommuterAccountScreen() {
               <View>
                 <Text className="text-sm font-bold text-white">{contact.label}</Text>
                 {contact.sublabel ? (
-                  <Text className="text-white/60 text-[10px] uppercase mt-0.5">{contact.sublabel}</Text>
+                  <Text className="text-white/60 text-xs uppercase mt-0.5">{contact.sublabel}</Text>
                 ) : null}
               </View>
               <Icon name={contact.icon as "shield"} color="#fff" size={22} />

@@ -1,24 +1,24 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
+import { TabHeader } from "@/components/layout/TabHeader";
 import { DriverDetailsSheet } from "@/components/map/DriverDetailsSheet";
+import { GpsMapPlaceholder } from "@/components/map/GpsMapPlaceholder";
 import { LeafletMap, type LeafletMapHandle } from "@/components/map/LeafletMap";
 import { MapLegend } from "@/components/map/MapLegend";
 import { Icon } from "@/components/ui/Icon";
+import { colors } from "@/constants/theme";
+import { useLanguage } from "@/contexts/LanguageContext";
 import destinations from "@/data/destinations.json";
 import drivers from "@/data/drivers.json";
 import radarData from "@/data/radar.json";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocationLabel } from "@/hooks/useLocationLabel";
 import { useUserLocation } from "@/hooks/useUserLocation";
 import { detectRegion, findDestination, formatDistanceKm, haversineKm, scatterNearUser } from "@/lib/geo";
-import { GpsMapPlaceholder } from "@/components/map/GpsMapPlaceholder";
-import { userMapMarker, toLatLng } from "@/lib/mapMarkers";
-import { colors } from "@/constants/theme";
+import { toLatLng, userMapMarker } from "@/lib/mapMarkers";
+import { useLocalSearchParams } from "expo-router";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 function MapControlStack({
   mapRef,
@@ -36,13 +36,13 @@ function MapControlStack({
       <View className="absolute top-3 right-3 gap-2 z-10">
         <Pressable
           onPress={() => mapRef.current?.zoomIn()}
-          className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+          className="w-12 h-12 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
         >
           <Icon name="add" color="#fff" size={22} />
         </Pressable>
         <Pressable
           onPress={() => mapRef.current?.zoomOut()}
-          className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+          className="w-12 h-12 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
         >
           <Icon name="remove" color="#fff" size={22} />
         </Pressable>
@@ -133,7 +133,7 @@ export default function RadarScreen() {
   const legendItems = useMemo(
     () => [
       { label: t("radar.yourLocation"), color: assistanceMode ? colors.primary : "#ffc107" },
-      { label: "PUV", color: colors.brandOrange },
+      { label: t("radar.puv"), color: colors.brandOrange },
       { label: t("planner.destination"), color: colors.primary },
     ],
     [assistanceMode, t],
@@ -178,7 +178,7 @@ export default function RadarScreen() {
       <ScreenContent padded={false} className="flex-1 pt-2">
         <View className="w-full px-4 shrink-0">
           <View className="flex-row items-center gap-2.5 mb-3">
-            <View className="flex-1 bg-surface-container-high rounded-2xl flex-row items-center px-4 border border-outline-variant/15 min-h-[54px]">
+            <View className="flex-1 bg-surface-container-high rounded-2xl flex-row items-center px-4 border border-outline-variant/15 min-h-[60px]">
               <Icon name="search" color={colors.onSurfaceVariant} size={22} />
               <TextInput
                 placeholder={t("radar.searchPlaceholder")}
@@ -193,7 +193,7 @@ export default function RadarScreen() {
               />
             </View>
             <Pressable
-              className="bg-brand-orange rounded-full w-[54px] h-[54px] items-center justify-center"
+              className="bg-brand-orange rounded-full w-[58px] h-[58px] items-center justify-center"
               onPress={() => {
                 const dest = findDestination(query);
                 if (dest) setSelectedDestination(dest);
@@ -203,7 +203,7 @@ export default function RadarScreen() {
             </Pressable>
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-3 max-h-11">
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-3">
             {quickDestinations.map((name) => (
               <Pressable
                 key={name}
@@ -214,7 +214,7 @@ export default function RadarScreen() {
                     setQuery(name);
                   }
                 }}
-                className={`rounded-full px-4 py-2.5 mr-2 border ${
+                className={`rounded-full px-4 py-3 mr-2 border min-h-[42px] justify-center ${
                   selectedDestination?.name === name
                     ? "bg-brand-orange/20 border-brand-orange"
                     : "bg-surface-container-high border-outline-variant/15"
@@ -231,8 +231,8 @@ export default function RadarScreen() {
               { label: t("radar.puvsNear"), value: `${activeDrivers.length} ${t("radar.active")}`, color: colors.onSurface },
               { label: t("radar.fareEst"), value: region.fareEst, color: colors.brandOrange },
             ].map((stat) => (
-              <View key={stat.label} className="flex-1 bg-surface-container-high rounded-xl p-3.5 border border-outline-variant/15 min-h-[64px]">
-                <Text className="text-on-surface-variant text-[11px] font-bold uppercase" numberOfLines={1}>
+              <View key={stat.label} className="flex-1 bg-surface-container-high rounded-xl p-4 border border-outline-variant/15 min-h-[76px]">
+                <Text className="text-on-surface-variant text-xs font-bold uppercase" numberOfLines={1}>
                   {stat.label}
                 </Text>
                 <Text className="font-black text-base mt-1" style={{ color: stat.color }} numberOfLines={1}>
@@ -265,11 +265,11 @@ export default function RadarScreen() {
           ) : null}
         </View>
 
-        <View className="flex-1 min-h-[260px] mb-3 mx-4 relative">
+        <View className="flex-1 min-h-[300px] mb-3 mx-4 relative">
           {mapBlock(mapRef, "flex-1 h-full w-full")}
         </View>
 
-        <View className="shrink-0 bg-surface-container-high rounded-2xl p-4 mx-4 flex-row items-center justify-between border border-outline-variant/15 mb-3 min-h-[72px]">
+        <View className="shrink-0 bg-surface-container-high rounded-2xl p-5 mx-4 flex-row items-center justify-between border border-outline-variant/15 mb-3 min-h-[80px]">
           <View className="flex-row items-center gap-3 flex-1 shrink">
             <Icon name="accessible" color={colors.primary} size={26} />
             <View className="flex-1 shrink">
@@ -294,7 +294,7 @@ export default function RadarScreen() {
             <Text className="text-white font-black text-base">{t("radar.mapFullscreen")}</Text>
             <Pressable
               onPress={() => setMapFullscreen(false)}
-              className="w-10 h-10 rounded-full bg-surface-container-high items-center justify-center"
+              className="w-12 h-12 rounded-full bg-surface-container-high items-center justify-center"
             >
               <Icon name="close" color="#fff" size={22} />
             </Pressable>

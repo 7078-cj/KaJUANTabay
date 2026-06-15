@@ -58,11 +58,11 @@ export default function FleetScreen() {
           {regionFleet.overview.map((item) => (
             <View
               key={item.label}
-              className="rounded-xl px-3 py-3 min-w-[22%] flex-1 bg-surface-container-high border border-outline-variant/15"
+              className="rounded-xl px-4 py-4 min-w-[22%] flex-1 bg-surface-container-high border border-outline-variant/15 min-h-[84px]"
               style={{ borderColor: item.color + "55" }}
             >
               <Text className="text-white text-2xl font-black">{item.value}</Text>
-              <Text className="text-[10px] font-bold uppercase mt-1" style={{ color: item.color }}>{item.label}</Text>
+              <Text className="text-xs font-bold uppercase mt-1" style={{ color: item.color }}>{item.label}</Text>
             </View>
           ))}
         </View>
@@ -77,20 +77,20 @@ export default function FleetScreen() {
         <View className="relative mb-4">
           {isGps && center ? (
             <>
-              <LeafletMap className="w-full h-56" center={center} markers={markers} zoom={13} userMarkerStyle="driver" />
+              <LeafletMap className="w-full min-h-[300px] h-72" center={center} markers={markers} zoom={13} userMarkerStyle="driver" />
               <MapLegend items={FLEET_LEGEND} />
               <View className="absolute top-3 right-3 flex-row items-center gap-1.5 bg-black/60 px-2.5 py-1 rounded-full border border-white/10">
                 <View className="w-2 h-2 rounded-full bg-brand-red" />
-                <Text className="text-white text-[10px] font-black uppercase">Live</Text>
+                <Text className="text-white text-xs font-black uppercase">Live</Text>
               </View>
             </>
           ) : (
-            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className="w-full h-56" />
+            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className="w-full min-h-[300px] h-72" />
           )}
         </View>
 
         {showDriverCard ? (
-          <View className="bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
+          <View className="bg-surface-container-high rounded-2xl p-5 border border-outline-variant/15">
             <View className="flex-row justify-between items-start mb-3">
               <Text className="text-white text-lg font-black">{driver.id} — {driver.name}</Text>
               <Pressable onPress={() => setShowDriverCard(false)} hitSlop={8}>
@@ -105,7 +105,7 @@ export default function FleetScreen() {
                 { label: "Passengers", value: driver.passengers },
               ].map((field) => (
                 <View key={field.label} className="w-1/2">
-                  <Text className="text-on-surface-variant text-[10px] font-bold uppercase">{field.label}</Text>
+                  <Text className="text-on-surface-variant text-xs font-bold uppercase">{field.label}</Text>
                   <Text className="text-white font-bold text-sm mt-0.5" style={field.color ? { color: field.color } : undefined}>
                     {field.value}
                   </Text>

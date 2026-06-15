@@ -69,7 +69,7 @@ export default function CommuterLoginScreen() {
               <View className="flex-row justify-between items-center mb-3">
                 <FieldLabel className="mb-0">{t("auth.commuter.passwordLabel")}</FieldLabel>
                 <Pressable hitSlop={8}>
-                  <Text className="text-brand-orange text-[11px] font-bold uppercase tracking-wider">
+                  <Text className="text-brand-orange text-xs font-bold uppercase tracking-wider">
                     {t("auth.commuter.forgot")}
                   </Text>
                 </Pressable>
@@ -93,7 +93,7 @@ export default function CommuterLoginScreen() {
 
             <View className="w-full flex-row items-center gap-3">
               <View className="h-px flex-1 bg-white/10" />
-              <Text className="text-white/35 text-[10px] font-bold uppercase tracking-[0.2em]">
+              <Text className="text-white/35 text-xs font-bold uppercase tracking-[0.2em]">
                 {t("auth.commuter.orContinue")}
               </Text>
               <View className="h-px flex-1 bg-white/10" />

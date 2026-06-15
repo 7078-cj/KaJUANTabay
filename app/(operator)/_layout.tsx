@@ -17,7 +17,7 @@ export default function OperatorLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle,
-        tabBarLabelStyle: { fontSize: 10, fontWeight: "800", letterSpacing: 0.5, marginTop: -2 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: "800", letterSpacing: 0.5, marginTop: -2 },
         tabBarActiveTintColor: colors.brandOrange,
         tabBarInactiveTintColor: colors.onSurfaceVariant,
       }}

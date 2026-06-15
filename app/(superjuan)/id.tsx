@@ -23,7 +23,7 @@ export default function SuperJuanIdScreen() {
         <View className="w-full bg-surface-container-high rounded-[28px] overflow-hidden border border-outline-variant/20 mb-5">
           <View className="bg-brand-red p-5 flex-row justify-between items-center">
             <View>
-              <Text className="text-[10px] tracking-[2px] uppercase font-bold text-white/75">{idData.headerTitle}</Text>
+              <Text className="text-xs tracking-[2px] uppercase font-bold text-white/75">{idData.headerTitle}</Text>
               <Text className="text-2xl font-black text-white mt-0.5">SUPERJUAN-ID</Text>
             </View>
             <Icon name="badge" color="#fff" size={32} />
@@ -45,15 +45,15 @@ export default function SuperJuanIdScreen() {
             </View>
             <View className="flex-row gap-3">
               <View className="flex-1 bg-surface-container p-3.5 rounded-xl">
-                <Text className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">ID Number</Text>
+                <Text className="text-xs text-on-surface-variant font-bold uppercase tracking-wider">ID Number</Text>
                 <Text className="text-sm font-black text-white mt-1">{idNumber}</Text>
               </View>
               <View className="flex-1 bg-surface-container p-3.5 rounded-xl">
-                <Text className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Plate Number</Text>
+                <Text className="text-xs text-on-surface-variant font-bold uppercase tracking-wider">Plate Number</Text>
                 <Text className="text-sm font-black text-white mt-1">{plate}</Text>
               </View>
             </View>
-            <Text className="text-on-surface-variant text-[10px] uppercase tracking-widest text-center">{idData.company}</Text>
+            <Text className="text-on-surface-variant text-xs uppercase tracking-widest text-center">{idData.company}</Text>
           </View>
         </View>
 
@@ -68,7 +68,7 @@ export default function SuperJuanIdScreen() {
               <Text className="text-4xl font-black text-white">{idData.trustScore}</Text>
               {idData.topDriver ? (
                 <View className="bg-surface-container px-3 py-1 rounded-full mt-1">
-                  <Text className="text-on-surface-variant text-[10px] font-black uppercase">{idData.topDriverLabel}</Text>
+                  <Text className="text-on-surface-variant text-xs font-black uppercase">{idData.topDriverLabel}</Text>
                 </View>
               ) : null}
             </View>

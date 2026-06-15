@@ -53,15 +53,15 @@ export default function CommuterWalletScreen() {
     <ScreenContainer>
       <TabHeader />
       <ScreenContent className="pt-3 pb-4 w-full">
-        <View className="w-full bg-surface-container-high rounded-3xl p-5 border border-outline-variant/15">
+        <View className="w-full bg-surface-container-high rounded-3xl p-6 border border-outline-variant/15">
           <View className="flex-row justify-between items-start mb-1">
-            <Text className="text-on-surface-variant text-[11px] font-bold uppercase tracking-[0.2em]">
+            <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-[0.2em]">
               Total Balance
             </Text>
             {walletData.verified ? (
               <View className="flex-row items-center gap-1 bg-brand-green/15 border border-brand-green/30 rounded-full px-2.5 py-1">
                 <Icon name="verified" color={colors.brandGreen} size={12} />
-                <Text className="text-brand-green text-[10px] font-black uppercase tracking-wider">Verified</Text>
+                <Text className="text-brand-green text-xs font-black uppercase tracking-wider">Verified</Text>
               </View>
             ) : null}
           </View>
@@ -76,14 +76,14 @@ export default function CommuterWalletScreen() {
           <View className="flex-row gap-3">
             <Pressable
               onPress={() => setPaymentOverlay(true)}
-              className="flex-1 min-h-[52px] rounded-2xl bg-primary flex-row items-center justify-center gap-2 active:opacity-90"
+              className="flex-1 min-h-[60px] rounded-2xl bg-primary flex-row items-center justify-center gap-2 active:opacity-90"
             >
               <Icon name="add" color={colors.onPrimary} size={22} />
               <Text className="text-on-primary font-black text-sm tracking-wide">Cash In</Text>
             </Pressable>
             <Pressable
               onPress={() => setPaymentOverlay(true)}
-              className="flex-1 min-h-[52px] rounded-2xl bg-surface-container-highest border border-outline-variant/20 flex-row items-center justify-center gap-2 active:opacity-90"
+              className="flex-1 min-h-[60px] rounded-2xl bg-surface-container-highest border border-outline-variant/20 flex-row items-center justify-center gap-2 active:opacity-90"
             >
               <Icon name="south" color={colors.onSurface} size={22} />
               <Text className="text-white font-black text-sm tracking-wide">Withdraw</Text>
@@ -93,28 +93,28 @@ export default function CommuterWalletScreen() {
 
         <View className="flex-row gap-3 mt-4">
           <View className="flex-1 bg-surface-container-high rounded-2xl border border-outline-variant/15 p-4">
-            <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Save Points</Text>
+            <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Save Points</Text>
             <Text className="text-primary text-2xl font-black mt-1">{walletData.points.toLocaleString()} PTS</Text>
             <View className="h-1 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
               <View className="h-full bg-primary rounded-full" style={{ width: `${walletData.pointsProgress}%` }} />
             </View>
-            <Text className="text-on-surface-variant text-[11px] mt-2">{walletData.pointsFooter}</Text>
+            <Text className="text-on-surface-variant text-xs mt-2">{walletData.pointsFooter}</Text>
           </View>
           <View className="flex-1 bg-surface-container-high rounded-2xl border border-outline-variant/15 p-4">
             <View className="flex-row items-center justify-between gap-1">
-              <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest shrink">
+              <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-widest shrink">
                 Fare Rewards
               </Text>
               <View className="flex-row items-center gap-0.5 bg-brand-gold/15 border border-brand-gold/30 rounded-full px-1.5 py-0.5 shrink-0">
                 <Icon name="workspace-premium" color={colors.brandGold} size={11} />
-                <Text className="text-brand-gold text-[9px] font-black">{walletData.tier.current} Tier</Text>
+                <Text className="text-brand-gold text-xs font-black">{walletData.tier.current} Tier</Text>
               </View>
             </View>
             <Text className="text-brand-gold text-2xl font-black mt-1">{walletData.rewards.toLocaleString()} PTS</Text>
             <View className="h-1 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
               <View className="h-full bg-brand-gold rounded-full" style={{ width: `${walletData.rewardsProgress}%` }} />
             </View>
-            <Text className="text-on-surface-variant text-[11px] mt-2">{walletData.rewardsFooter}</Text>
+            <Text className="text-on-surface-variant text-xs mt-2">{walletData.rewardsFooter}</Text>
           </View>
         </View>
 
@@ -139,10 +139,10 @@ export default function CommuterWalletScreen() {
             <View className="h-full bg-brand-gold rounded-full" style={{ width: `${tierProgress}%` }} />
           </View>
           <View className="flex-row justify-between mt-1.5">
-            <Text className="text-on-surface-variant text-[10px] font-semibold">
+            <Text className="text-on-surface-variant text-xs font-semibold">
               {walletData.tier.current} {walletData.tier.rangeMin.toLocaleString()}
             </Text>
-            <Text className="text-on-surface-variant text-[10px] font-semibold">
+            <Text className="text-on-surface-variant text-xs font-semibold">
               {walletData.tier.next} {walletData.tier.rangeMax.toLocaleString()}
             </Text>
           </View>
@@ -158,7 +158,7 @@ export default function CommuterWalletScreen() {
                 className="flex-1 bg-surface-container rounded-xl p-3 border border-outline-variant/10 items-center"
               >
                 <Text className="text-white text-xl font-black">{stat.value}</Text>
-                <Text className="text-on-surface-variant text-[10px] text-center mt-1 leading-4">{stat.label}</Text>
+                <Text className="text-on-surface-variant text-xs text-center mt-1 leading-4">{stat.label}</Text>
               </View>
             ))}
           </View>

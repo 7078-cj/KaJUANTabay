@@ -12,10 +12,10 @@ export function OperatorTreasuryCard({ treasury, growth, fiscalPeriod }: Operato
   return (
     <View className="bg-surface-container-high rounded-3xl p-5 mb-4 border border-outline-variant/15">
       <View className="flex-row justify-between items-start">
-        <Text className="text-on-surface-variant text-[11px] font-bold uppercase tracking-[0.2em]">Total Treasury</Text>
+        <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-[0.2em]">Total Treasury</Text>
         <View className="bg-brand-green px-2.5 py-1 rounded-full flex-row items-center gap-1">
           <Icon name="north-east" color="#fff" size={11} />
-          <Text className="text-white text-[10px] font-bold">{growth}</Text>
+          <Text className="text-white text-xs font-bold">{growth}</Text>
         </View>
       </View>
       <Text className="text-white text-[40px] font-black mt-2 tracking-tight">₱ {treasury.toLocaleString()}</Text>

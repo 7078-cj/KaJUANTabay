@@ -67,12 +67,12 @@ export default function GasolinaScreen() {
     <ScreenContainer>
       <TabHeader />
       <ScreenContent className="pt-2 pb-6 w-full">
-        <View className="w-full relative mb-4 min-h-[340px]">
+        <View className="w-full relative mb-4 min-h-[360px]">
           {isGps && center ? (
             <>
               <LeafletMap
                 ref={mapRef}
-                className="w-full h-[340px]"
+                className="w-full h-[360px]"
                 center={center}
                 markers={markers}
                 zoom={14}
@@ -85,13 +85,13 @@ export default function GasolinaScreen() {
               <View className="absolute right-3 top-3 gap-2 z-10">
                 <Pressable
                   onPress={() => mapRef.current?.zoomIn()}
-                  className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+                  className="w-12 h-12 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
                 >
                   <Icon name="add" color="#fff" size={22} />
                 </Pressable>
                 <Pressable
                   onPress={() => mapRef.current?.zoomOut()}
-                  className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+                  className="w-12 h-12 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
                 >
                   <Icon name="remove" color="#fff" size={22} />
                 </Pressable>
@@ -107,7 +107,7 @@ export default function GasolinaScreen() {
               </Pressable>
             </>
           ) : (
-            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className="w-full h-[340px]" />
+            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className="w-full h-[360px]" />
           )}
           <Pressable
             onPress={() => setScannerOpen(true)}
@@ -122,7 +122,7 @@ export default function GasolinaScreen() {
           <View className="bg-surface-container-high rounded-2xl p-4 mb-4 border border-brand-orange/30">
             <View className="flex-row items-start justify-between gap-3">
               <View className="flex-1">
-                <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Station Details</Text>
+                <Text className="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Station Details</Text>
                 <Text className="text-white font-black text-lg mt-1">{selectedStation.name}</Text>
                 <Text className="text-on-surface-variant text-sm mt-1">{selectedStation.distanceLabel} away</Text>
                 {"municipality" in selectedStation && selectedStation.municipality ? (
@@ -137,7 +137,7 @@ export default function GasolinaScreen() {
                 </Text>
                 {selectedStation.price === cheapestPrice ? (
                   <View className="bg-brand-orange/20 px-2 py-0.5 rounded-full mt-1">
-                    <Text className="text-brand-orange text-[10px] font-black uppercase">Best Price</Text>
+                    <Text className="text-brand-orange text-xs font-black uppercase">Best Price</Text>
                   </View>
                 ) : null}
               </View>

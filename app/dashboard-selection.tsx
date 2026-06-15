@@ -29,7 +29,7 @@ export default function DashboardSelectionScreen() {
 
           <View className="flex-row items-center justify-center gap-3 py-1">
             <Text className="text-brand-orange text-sm font-extrabold tracking-[0.2em]">|</Text>
-            <Text className="text-white/55 text-[11px] font-extrabold tracking-[0.22em] uppercase">
+            <Text className="text-white/55 text-xs font-extrabold tracking-[0.22em] uppercase">
               {t("dashboard.sectionTitle")}
             </Text>
             <Text className="text-brand-orange text-sm font-extrabold tracking-[0.2em]">|</Text>

@@ -76,7 +76,7 @@ export default function SuperJuanDashboardScreen() {
           })}
         </View>
 
-        <View className="flex-1 min-h-[280px] mx-4 mt-3 mb-3 relative">
+        <View className="flex-1 min-h-[300px] mx-4 mt-3 mb-3 relative">
           {isGps && center ? (
             <>
               <LeafletMap

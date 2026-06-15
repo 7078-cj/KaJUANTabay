@@ -13,23 +13,23 @@ export function OperatorUnitTable({ units }: { units: UnitRow[] }) {
   return (
     <View className="bg-surface-container-high rounded-2xl p-4 mb-4 border border-outline-variant/15">
       <View className="flex-row pb-2 border-b border-outline-variant/15 mb-1">
-        <Text className="flex-[1.35] text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+        <Text className="flex-[1.35] text-on-surface-variant text-xs font-bold uppercase tracking-wider">
           Unit Identity
         </Text>
-        <Text className="flex-1 text-on-surface-variant text-[10px] font-bold uppercase tracking-wider text-right">
+        <Text className="flex-1 text-on-surface-variant text-xs font-bold uppercase tracking-wider text-right">
           Gross
         </Text>
-        <Text className="flex-1 text-on-surface-variant text-[10px] font-bold uppercase tracking-wider text-right">
+        <Text className="flex-1 text-on-surface-variant text-xs font-bold uppercase tracking-wider text-right">
           Expenses
         </Text>
-        <Text className="flex-1 text-on-surface-variant text-[10px] font-bold uppercase tracking-wider text-right">Net</Text>
+        <Text className="flex-1 text-on-surface-variant text-xs font-bold uppercase tracking-wider text-right">Net</Text>
       </View>
       {units.map((unit) => (
         <View key={unit.id} className="py-3.5">
           <View className="flex-row items-start">
             <View className="flex-[1.35] pr-2">
               <Text className="text-white font-black text-sm">{unit.id}</Text>
-              <Text className="text-on-surface-variant text-[10px] mt-0.5 leading-4">{unit.hub}</Text>
+              <Text className="text-on-surface-variant text-xs mt-0.5 leading-4">{unit.hub}</Text>
             </View>
             <Text className="flex-1 font-bold text-xs text-right" style={{ color: colors.brandGold }}>
               ₱{(unit.gross / 1000).toFixed(1)}k
