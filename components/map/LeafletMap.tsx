@@ -81,6 +81,14 @@ function buildMapHtml(
     .marker-driver svg { display:block; }
     .marker-fuel { background:#2a2d2d; color:#fff; font-size:10px; font-weight:700; padding:4px 8px; border-radius:10px; white-space:nowrap; border:1px solid rgba(255,255,255,.2); }
     .marker-fuel-highlight { background:#ff6b35; color:#fff; font-size:10px; font-weight:700; padding:4px 8px; border-radius:10px; white-space:nowrap; border:1px solid rgba(255,255,255,.35); box-shadow:0 0 10px rgba(255,107,53,.6); }
+    .marker-fuel-wrap { display:flex; flex-direction:column; align-items:center; }
+    .marker-fuel-icon {
+      display:flex; align-items:center; justify-content:center;
+      width:30px; height:30px; background:#15183d; border-radius:50%;
+      border:2px solid #ff6b35; margin-bottom:3px;
+      box-shadow:0 0 8px rgba(255,107,53,.5);
+    }
+    .marker-fuel-icon.highlight { border-color:#ffc107; box-shadow:0 0 12px rgba(255,193,7,.75); }
     .marker-fleet { display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 8px rgba(76,175,80,.6); }
     .marker-fleet-delayed { display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 8px rgba(255,107,53,.7); }
     .marker-destination { background:#c1c3f2; width:14px; height:14px; border-radius:50%; border:2px solid #15183d; box-shadow:0 0 8px rgba(193,195,242,.6); }
@@ -101,17 +109,20 @@ function buildMapHtml(
     var carSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#ff6b35"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>';
     var busSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4S4 2.5 4 6v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>';
 
+    var gasSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33a2.5 2.5 0 0 0 2.5 2.5c.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1h-1v-6c0-.55-.45-1-1-1h-8c-.55 0-1 .45-1 1v6h-1c-.55 0-1-.45-1-1v-9.5c0-.28.22-.5.5-.5.28 0 .5.22.5.5V11h11V7.5c0-.83-.67-1.5-1.5-1.5h-7C9.67 6 9 6.67 9 7.5V10H6.5c-.28 0-.5-.22-.5-.5V7.5C6 5.57 7.57 4 9.5 4h5c1.93 0 3.5 1.57 3.5 3.5V7.23zM6.5 14h11v5h-11v-5z"/></svg>';
+
     function createIcon(m) {
       var type = m.type || 'default';
       var label = m.label || '';
 
       if (type === 'fuel') {
         var fuelCls = m.highlighted ? 'marker-fuel-highlight' : 'marker-fuel';
+        var fuelIconCls = m.highlighted ? 'marker-fuel-icon highlight' : 'marker-fuel-icon';
         return L.divIcon({
           className: '',
-          html: '<div class="' + fuelCls + '">' + (label || '₱') + '</div>',
-          iconSize: [48, 24],
-          iconAnchor: [24, 12],
+          html: '<div class="marker-fuel-wrap"><div class="' + fuelIconCls + '">' + gasSvg + '</div><div class="' + fuelCls + '">' + (label || '₱') + '</div></div>',
+          iconSize: [56, 54],
+          iconAnchor: [28, 48],
         });
       }
       if (type === 'driver') {
@@ -137,11 +148,14 @@ function buildMapHtml(
       }
       if (type === 'user') {
         var userCls = config.userMarkerStyle === 'driver' ? 'marker-user-driver' : 'marker-user';
+        var userHtml = label
+          ? '<div class="marker-driver-wrap"><div class="marker-driver-label">' + label + '</div><div class="' + userCls + '"></div></div>'
+          : '<div class="' + userCls + '"></div>';
         return L.divIcon({
           className: '',
-          html: '<div class="' + userCls + '"></div>',
-          iconSize: [18, 18],
-          iconAnchor: [9, 9],
+          html: userHtml,
+          iconSize: label ? [52, 50] : [18, 18],
+          iconAnchor: label ? [26, 46] : [9, 9],
         });
       }
       var cls = 'marker-' + type;

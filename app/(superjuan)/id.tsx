@@ -4,7 +4,6 @@ import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { Icon } from "@/components/ui/Icon";
-import { LogoutButton } from "@/components/ui/LogoutButton";
 import { BRAND } from "@/constants/branding";
 import idData from "@/data/superjuan-id.json";
 import { getCurrentUser } from "@/lib/auth";
@@ -31,8 +30,8 @@ export default function SuperJuanIdScreen() {
           </View>
           <View className="p-5 gap-4">
             <View className="flex-row items-center gap-4">
-              <View className="w-[72px] h-[72px] rounded-xl bg-surface-container items-center justify-center border border-outline-variant/30">
-                <Image source={{ uri: BRAND.driverPhotoUrl }} style={{ width: 64, height: 64, borderRadius: 10 }} contentFit="cover" />
+              <View className="w-[80px] h-[80px] rounded-xl bg-surface-container items-center justify-center border border-outline-variant/30">
+                <Image source={{ uri: BRAND.driverPhotoUrl }} style={{ width: 72, height: 72, borderRadius: 10 }} contentFit="cover" />
               </View>
               <View className="flex-1">
                 <Text className="text-xl font-black text-white">{name}</Text>
@@ -84,8 +83,6 @@ export default function SuperJuanIdScreen() {
             </Pressable>
           ))}
         </View>
-
-        <LogoutButton className="mt-2" title="End Shift & Log Out" />
       </ScreenContent>
     </ScreenContainer>
   );

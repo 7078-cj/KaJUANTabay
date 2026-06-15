@@ -8,7 +8,7 @@ type ScreenContentProps = ViewProps & {
 
 export function ScreenContent({ children, className = "", padded = true, ...props }: ScreenContentProps) {
   return (
-    <View className={`w-full self-stretch ${padded ? "px-6" : ""} ${className}`} {...props}>
+    <View className={`w-full self-stretch ${padded ? "px-4" : ""} ${className}`} {...props}>
       {children}
     </View>
   );

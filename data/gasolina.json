@@ -4,6 +4,11 @@
   "juanPointsTier": "Platinum",
   "ecoTip": "Maintain 40kph to save 5% fuel",
   "priceWatchLabel": "Price watch list",
+  "legend": [
+    { "label": "You", "color": "#e53935" },
+    { "label": "Cheapest", "color": "#ff6b35" },
+    { "label": "Other Stations", "color": "#2a2d2d" }
+  ],
   "stations": [
     { "id": 1, "name": "Petron Pablo Ocampo", "price": 63.15, "lat": 14.5618, "lng": 121.0205, "distance": "0.2 km", "region": "Metro Manila" },
     { "id": 2, "name": "Shell Buendia", "price": 66.90, "lat": 14.5545, "lng": 121.0189, "distance": "0.9 km", "region": "Metro Manila" },

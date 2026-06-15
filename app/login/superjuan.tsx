@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Alert, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 import { Href, router } from "expo-router";
 import { AuthScreenBody } from "@/components/layout/AuthScreenBody";
 import { AuthScreenShell } from "@/components/layout/AuthScreenShell";
 import { BrandHeader } from "@/components/layout/BrandHeader";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { Button } from "@/components/ui/Button";
+import { CenteredTextInput } from "@/components/ui/CenteredTextInput";
 import { FieldLabel } from "@/components/ui/FieldLabel";
 import { PinKeypad } from "@/components/ui/PinKeypad";
 import { authenticateSuperJuan } from "@/lib/auth";
+import { sanitizeSuperJuanId } from "@/lib/superjuanId";
 import { colors } from "@/constants/theme";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -54,13 +56,15 @@ export default function SuperJuanLoginScreen() {
           <View className="w-full rounded-2xl p-5 border border-white/10 bg-white/[0.04] gap-6">
             <View className="w-full">
               <FieldLabel className="text-center text-white/45">{t("auth.superjuan.idLabel")}</FieldLabel>
-              <TextInput
+              <CenteredTextInput
                 placeholder={t("auth.superjuan.idPlaceholder")}
                 placeholderTextColor={colors.outline}
                 value={driverId}
-                onChangeText={(v) => setDriverId(v.toUpperCase())}
+                onChangeText={(v) => setDriverId(sanitizeSuperJuanId(v))}
                 autoCapitalize="characters"
-                className="w-full min-h-[56px] bg-white/[0.06] border border-white/10 rounded-2xl px-5 text-base text-white text-center uppercase tracking-widest"
+                autoCorrect={false}
+                containerClassName="bg-white/[0.06] border border-white/10 rounded-2xl"
+                className="w-full text-base text-white uppercase tracking-widest"
               />
             </View>
             <View className="w-full">

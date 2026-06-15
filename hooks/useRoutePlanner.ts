@@ -39,6 +39,12 @@ export function useRoutePlanner() {
     });
   }, [location, locationLabel, isGpsOrigin]);
 
+  useEffect(() => {
+    if (destination?.name && !destQuery) {
+      setDestQuery(destination.name);
+    }
+  }, [destination, destQuery]);
+
   const regionId = origin ? detectRegion(origin.lat, origin.lng) : "metro_manila";
   const isCentralLuzon = regionId === "central_luzon";
   const networkLabel = isCentralLuzon ? routeData.regionIIILabel : routeData.networkLabel;
@@ -71,11 +77,19 @@ export function useRoutePlanner() {
     };
   }, [isLocalRoute, isCentralLuzon]);
 
+  const resolveDestination = () => {
+    if (destination) return destination;
+    const dest = findDestination(destQuery);
+    if (!dest) return null;
+    return { lat: dest.lat, lng: dest.lng, name: dest.name };
+  };
+
   const handleSearch = () => {
     const dest = findDestination(destQuery);
     if (!dest) return;
     const nextDest = { lat: dest.lat, lng: dest.lng, name: dest.name };
     setDestination(nextDest);
+    setDestQuery(dest.name);
     const local = origin && isCentralLuzon && haversineKm(origin, nextDest) <= 8;
     setActiveLeg(local ? "A1" : 1);
   };
@@ -90,8 +104,18 @@ export function useRoutePlanner() {
   };
 
   const handleStartJourney = () => {
-    if (!destination) handleSearch();
-    router.push("/(commuter)/radar" as Href);
+    let dest = resolveDestination();
+    if (!dest) {
+      const found = findDestination(destQuery);
+      if (!found) return;
+      dest = { lat: found.lat, lng: found.lng, name: found.name };
+      setDestination(dest);
+      setDestQuery(found.name);
+    }
+    router.push({
+      pathname: "/(commuter)/radar",
+      params: { destination: dest.name },
+    } as Href);
   };
 
   const departureLabel = origin?.name ?? (labelLoading ? "Locating…" : routeData.defaultDeparture);
@@ -100,7 +124,6 @@ export function useRoutePlanner() {
     networkLabel,
     title: routeData.title,
     description: routeData.description,
-    destinationPlaceholder: routeData.destinationPlaceholder,
     destQuery,
     setDestQuery,
     departureLabel,
@@ -111,5 +134,6 @@ export function useRoutePlanner() {
     handleSwap,
     handleStartJourney,
     swapDisabled: !origin || !destination,
+    canStartJourney: Boolean(resolveDestination() || findDestination(destQuery)),
   };
 }

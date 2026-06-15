@@ -1,10 +1,13 @@
-import { useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { DriverDetailsSheet } from "@/components/map/DriverDetailsSheet";
 import { LeafletMap, type LeafletMapHandle } from "@/components/map/LeafletMap";
+import { MapLegend } from "@/components/map/MapLegend";
 import { Icon } from "@/components/ui/Icon";
 import destinations from "@/data/destinations.json";
 import drivers from "@/data/drivers.json";
@@ -17,15 +20,77 @@ import { GpsMapPlaceholder } from "@/components/map/GpsMapPlaceholder";
 import { userMapMarker, toLatLng } from "@/lib/mapMarkers";
 import { colors } from "@/constants/theme";
 
+function MapControlStack({
+  mapRef,
+  center,
+  onRefresh,
+  onFullscreen,
+}: {
+  mapRef: RefObject<LeafletMapHandle | null>;
+  center: { lat: number; lng: number } | null;
+  onRefresh: () => void;
+  onFullscreen?: () => void;
+}) {
+  return (
+    <>
+      <View className="absolute top-3 right-3 gap-2 z-10">
+        <Pressable
+          onPress={() => mapRef.current?.zoomIn()}
+          className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+        >
+          <Icon name="add" color="#fff" size={22} />
+        </Pressable>
+        <Pressable
+          onPress={() => mapRef.current?.zoomOut()}
+          className="w-10 h-10 rounded-lg bg-black/65 border border-white/10 items-center justify-center"
+        >
+          <Icon name="remove" color="#fff" size={22} />
+        </Pressable>
+      </View>
+      <View className="absolute bottom-3 right-3 gap-2 z-10">
+        {onFullscreen ? (
+          <Pressable
+            onPress={onFullscreen}
+            className="w-11 h-11 rounded-full bg-brand-navy/95 border border-white/15 items-center justify-center"
+          >
+            <Icon name="open-in-full" color={colors.onSurfaceVariant} size={20} />
+          </Pressable>
+        ) : null}
+        <Pressable
+          onPress={() => {
+            if (center) mapRef.current?.recenter(center, 14);
+            else onRefresh();
+          }}
+          className="w-11 h-11 rounded-full bg-brand-navy/95 border border-white/15 items-center justify-center"
+        >
+          <Icon name="my-location" color={colors.brandOrange} size={22} />
+        </Pressable>
+      </View>
+    </>
+  );
+}
+
 export default function RadarScreen() {
   const { t } = useLanguage();
+  const params = useLocalSearchParams<{ destination?: string }>();
   const { location, isGps, loading, error, refresh } = useUserLocation();
   const { label: locationLabel, loading: labelLoading } = useLocationLabel(location);
   const [query, setQuery] = useState("");
   const [selectedDestination, setSelectedDestination] = useState<(typeof destinations)[number] | null>(null);
   const [assistanceMode, setAssistanceMode] = useState(false);
   const [selectedDriverId, setSelectedDriverId] = useState<number | null>(null);
+  const [mapFullscreen, setMapFullscreen] = useState(false);
   const mapRef = useRef<LeafletMapHandle>(null);
+  const fullscreenMapRef = useRef<LeafletMapHandle>(null);
+
+  useEffect(() => {
+    if (!params.destination) return;
+    const dest = findDestination(String(params.destination));
+    if (dest) {
+      setSelectedDestination(dest);
+      setQuery(dest.name);
+    }
+  }, [params.destination]);
 
   const center = location ? toLatLng(location) : null;
   const regionId = center ? detectRegion(center.lat, center.lng) : "metro_manila";
@@ -41,6 +106,9 @@ export default function RadarScreen() {
 
   const markers = useMemo(() => {
     const userPoint = location ? toLatLng(location) : null;
+    const userMarkers = userMapMarker(location).map((marker) =>
+      assistanceMode ? { ...marker, label: t("radar.youMarker") } : marker,
+    );
     const driverMarkers = nearbyDrivers.map((d) => ({
       id: d.id,
       lat: d.lat,
@@ -51,8 +119,8 @@ export default function RadarScreen() {
     const destMarker = selectedDestination
       ? [{ id: "dest", lat: selectedDestination.lat, lng: selectedDestination.lng, type: "destination" as const }]
       : [];
-    return [...userMapMarker(location), ...driverMarkers, ...destMarker];
-  }, [location, nearbyDrivers, selectedDestination]);
+    return [...userMarkers, ...driverMarkers, ...destMarker];
+  }, [location, nearbyDrivers, selectedDestination, assistanceMode, t]);
 
   const route =
     location && selectedDestination
@@ -62,26 +130,70 @@ export default function RadarScreen() {
         ]
       : [];
 
+  const legendItems = useMemo(
+    () => [
+      { label: t("radar.yourLocation"), color: assistanceMode ? colors.primary : "#ffc107" },
+      { label: "PUV", color: colors.brandOrange },
+      { label: t("planner.destination"), color: colors.primary },
+    ],
+    [assistanceMode, t],
+  );
+
   const selectedDriver = nearbyDrivers.find((d) => d.id === selectedDriverId);
+
+  const openFullscreen = () => {
+    setMapFullscreen(true);
+    setTimeout(() => fullscreenMapRef.current?.fitToContent(), 350);
+  };
+
+  const mapBlock = (ref: RefObject<LeafletMapHandle | null>, className: string, showFullscreen = true) =>
+    isGps && location && center ? (
+      <>
+        <LeafletMap
+          ref={ref}
+          className={className}
+          center={center}
+          markers={markers}
+          route={route}
+          assistanceMode={assistanceMode}
+          onMarkerPress={(id) => {
+            if (typeof id === "number") setSelectedDriverId(id);
+          }}
+        />
+        <MapLegend items={legendItems} />
+        <MapControlStack
+          mapRef={ref}
+          center={center}
+          onRefresh={refresh}
+          onFullscreen={showFullscreen ? openFullscreen : undefined}
+        />
+      </>
+    ) : (
+      <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} className={className} />
+    );
 
   return (
     <ScreenContainer scroll={false} bottomPadding={0}>
       <TabHeader />
       <ScreenContent padded={false} className="flex-1 pt-2">
-        <View className="w-full px-5 shrink-0">
+        <View className="w-full px-4 shrink-0">
           <View className="flex-row items-center gap-2.5 mb-3">
-            <View className="flex-1 bg-surface-container-high rounded-2xl flex-row items-center px-4 border border-outline-variant/15 min-h-[52px]">
+            <View className="flex-1 bg-surface-container-high rounded-2xl flex-row items-center px-4 border border-outline-variant/15 min-h-[54px]">
               <Icon name="search" color={colors.onSurfaceVariant} size={22} />
               <TextInput
                 placeholder={t("radar.searchPlaceholder")}
                 placeholderTextColor={colors.onSurfaceVariant}
                 value={query}
                 onChangeText={setQuery}
-                className="flex-1 py-4 px-2 text-base text-on-surface"
+                onSubmitEditing={() => {
+                  const dest = findDestination(query);
+                  if (dest) setSelectedDestination(dest);
+                }}
+                className="flex-1 py-3.5 px-2 text-base text-on-surface"
               />
             </View>
             <Pressable
-              className="bg-brand-orange rounded-full w-[52px] h-[52px] items-center justify-center"
+              className="bg-brand-orange rounded-full w-[54px] h-[54px] items-center justify-center"
               onPress={() => {
                 const dest = findDestination(query);
                 if (dest) setSelectedDestination(dest);
@@ -91,7 +203,7 @@ export default function RadarScreen() {
             </Pressable>
           </View>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-3 max-h-10">
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-3 max-h-11">
             {quickDestinations.map((name) => (
               <Pressable
                 key={name}
@@ -102,7 +214,11 @@ export default function RadarScreen() {
                     setQuery(name);
                   }
                 }}
-                className="bg-surface-container-high rounded-full px-4 py-2.5 mr-2 border border-outline-variant/15"
+                className={`rounded-full px-4 py-2.5 mr-2 border ${
+                  selectedDestination?.name === name
+                    ? "bg-brand-orange/20 border-brand-orange"
+                    : "bg-surface-container-high border-outline-variant/15"
+                }`}
               >
                 <Text className="text-on-surface text-sm font-semibold">{name}</Text>
               </Pressable>
@@ -115,9 +231,13 @@ export default function RadarScreen() {
               { label: t("radar.puvsNear"), value: `${activeDrivers.length} ${t("radar.active")}`, color: colors.onSurface },
               { label: t("radar.fareEst"), value: region.fareEst, color: colors.brandOrange },
             ].map((stat) => (
-              <View key={stat.label} className="flex-1 bg-surface-container-high rounded-xl p-3.5 border border-outline-variant/15">
-                <Text className="text-on-surface-variant text-[11px] font-bold uppercase" numberOfLines={1}>{stat.label}</Text>
-                <Text className="font-black text-base mt-1" style={{ color: stat.color }} numberOfLines={1}>{stat.value}</Text>
+              <View key={stat.label} className="flex-1 bg-surface-container-high rounded-xl p-3.5 border border-outline-variant/15 min-h-[64px]">
+                <Text className="text-on-surface-variant text-[11px] font-bold uppercase" numberOfLines={1}>
+                  {stat.label}
+                </Text>
+                <Text className="font-black text-base mt-1" style={{ color: stat.color }} numberOfLines={1}>
+                  {stat.value}
+                </Text>
               </View>
             ))}
           </View>
@@ -140,67 +260,23 @@ export default function RadarScreen() {
           {isGps && location ? (
             <Text className="text-on-surface-variant text-xs mb-2" numberOfLines={1}>
               {t("radar.yourLocation")}: {labelLoading ? t("radar.locating") : (locationLabel ?? t("radar.locating"))}
+              {selectedDestination ? ` → ${selectedDestination.name}` : ""}
             </Text>
           ) : null}
         </View>
 
-        <View className="flex-1 min-h-[200px] mb-3 mx-5 relative">
-          {isGps && location && center ? (
-            <LeafletMap
-              ref={mapRef}
-              className="flex-1 h-full"
-              center={center}
-              markers={markers}
-              route={route}
-              assistanceMode={assistanceMode}
-              onMarkerPress={(id) => { if (typeof id === "number") setSelectedDriverId(id); }}
-            />
-          ) : (
-            <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} />
-          )}
-          {isGps ? (
-            <>
-              <View className="absolute top-3 right-3 gap-2">
-                <Pressable
-                  onPress={() => mapRef.current?.zoomIn()}
-                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
-                >
-                  <Icon name="add" color="#fff" size={20} />
-                </Pressable>
-                <Pressable
-                  onPress={() => mapRef.current?.zoomOut()}
-                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
-                >
-                  <Icon name="remove" color="#fff" size={20} />
-                </Pressable>
-              </View>
-              <View className="absolute bottom-3 right-3 gap-2">
-                <Pressable
-                  onPress={() => mapRef.current?.fitToContent()}
-                  className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center"
-                >
-                  <Icon name="open-in-full" color={colors.onSurfaceVariant} size={20} />
-                </Pressable>
-                <Pressable
-                  onPress={() => {
-                    if (center) mapRef.current?.recenter(center, 14);
-                    else refresh();
-                  }}
-                  className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center"
-                >
-                  <Icon name="my-location" color={colors.brandOrange} size={22} />
-                </Pressable>
-              </View>
-            </>
-          ) : null}
+        <View className="flex-1 min-h-[260px] mb-3 mx-4 relative">
+          {mapBlock(mapRef, "flex-1 h-full w-full")}
         </View>
 
-        <View className="shrink-0 bg-surface-container-high rounded-2xl p-4 mx-5 flex-row items-center justify-between border border-outline-variant/15 mb-3">
+        <View className="shrink-0 bg-surface-container-high rounded-2xl p-4 mx-4 flex-row items-center justify-between border border-outline-variant/15 mb-3 min-h-[72px]">
           <View className="flex-row items-center gap-3 flex-1 shrink">
             <Icon name="accessible" color={colors.primary} size={26} />
             <View className="flex-1 shrink">
               <Text className="text-white font-bold text-base">{t("radar.assistanceMode")}</Text>
-              <Text className="text-on-surface-variant text-sm mt-1" numberOfLines={2}>{t("radar.assistanceHint")}</Text>
+              <Text className="text-on-surface-variant text-sm mt-1" numberOfLines={2}>
+                {t("radar.assistanceHint")}
+              </Text>
             </View>
           </View>
           <Switch
@@ -211,6 +287,23 @@ export default function RadarScreen() {
           />
         </View>
       </ScreenContent>
+
+      <Modal visible={mapFullscreen} animationType="slide" onRequestClose={() => setMapFullscreen(false)}>
+        <SafeAreaView className="flex-1 bg-surface" edges={["top", "bottom"]}>
+          <View className="flex-row items-center justify-between px-4 py-3 border-b border-outline-variant/20">
+            <Text className="text-white font-black text-base">{t("radar.mapFullscreen")}</Text>
+            <Pressable
+              onPress={() => setMapFullscreen(false)}
+              className="w-10 h-10 rounded-full bg-surface-container-high items-center justify-center"
+            >
+              <Icon name="close" color="#fff" size={22} />
+            </Pressable>
+          </View>
+          <View className="flex-1 relative">
+            {mapBlock(fullscreenMapRef, "flex-1 h-full w-full rounded-none", false)}
+          </View>
+        </SafeAreaView>
+      </Modal>
 
       <DriverDetailsSheet driver={selectedDriver} onClose={() => setSelectedDriverId(null)} />
     </ScreenContainer>

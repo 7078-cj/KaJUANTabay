@@ -4,6 +4,8 @@ import { colors } from "@/constants/theme";
 
 type RouteInputCardProps = {
   departureLabel: string;
+  departureTitle: string;
+  destinationTitle: string;
   destinationPlaceholder: string;
   destQuery: string;
   onDestChange: (value: string) => void;
@@ -14,6 +16,8 @@ type RouteInputCardProps = {
 
 export function RouteInputCard({
   departureLabel,
+  departureTitle,
+  destinationTitle,
   destinationPlaceholder,
   destQuery,
   onDestChange,
@@ -22,28 +26,31 @@ export function RouteInputCard({
   swapDisabled,
 }: RouteInputCardProps) {
   return (
-    <View className="mt-6 relative w-full">
+    <View className="mt-5 relative w-full">
       <View className="bg-surface-container-high rounded-2xl p-4 border border-outline-variant/15">
         <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-2">
-          Departure
+          {departureTitle}
         </Text>
-        <View className="bg-surface-container rounded-xl px-4 py-3.5 flex-row items-center gap-3 mb-4 border border-outline-variant/10">
-          <Icon name="trip-origin" color={colors.brandOrange} size={20} />
-          <Text className="text-on-surface flex-1 text-base font-medium">{departureLabel}</Text>
+        <View className="bg-surface-container rounded-xl px-4 min-h-[56px] flex-row items-center gap-3 mb-4 border border-outline-variant/10">
+          <Icon name="trip-origin" color={colors.brandOrange} size={22} />
+          <Text className="text-on-surface flex-1 text-base font-semibold" numberOfLines={2}>
+            {departureLabel}
+          </Text>
         </View>
 
         <Text className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest mb-2">
-          Destination
+          {destinationTitle}
         </Text>
-        <View className="bg-surface-container rounded-xl px-4 py-3.5 flex-row items-center gap-3 border border-outline-variant/10">
-          <Icon name="flag" color={colors.onSurfaceVariant} size={20} />
+        <View className="bg-surface-container rounded-xl px-4 min-h-[56px] flex-row items-center gap-3 border border-outline-variant/10">
+          <Icon name="flag" color={colors.brandOrange} size={22} />
           <TextInput
             placeholder={destinationPlaceholder}
             placeholderTextColor={colors.onSurfaceVariant}
             value={destQuery}
             onChangeText={onDestChange}
             onSubmitEditing={onDestSubmit}
-            className="flex-1 text-on-surface text-base py-0"
+            returnKeyType="search"
+            className="flex-1 text-on-surface text-base py-3"
           />
         </View>
       </View>
@@ -51,9 +58,9 @@ export function RouteInputCard({
       <Pressable
         onPress={onSwap}
         disabled={swapDisabled}
-        className={`absolute right-4 top-[44%] z-10 w-10 h-10 rounded-full bg-brand-orange items-center justify-center ${swapDisabled ? "opacity-40" : ""}`}
+        className={`absolute right-4 top-[46%] z-10 w-11 h-11 rounded-full bg-brand-orange items-center justify-center shadow-md ${swapDisabled ? "opacity-40" : ""}`}
       >
-        <Icon name="swap-vert" color="#fff" size={20} />
+        <Icon name="swap-vert" color="#fff" size={22} />
       </Pressable>
     </View>
   );
