@@ -66,7 +66,7 @@ export function Logo({ size = "md", showTagline = false, centered = true }: Logo
       <View className="mt-5">{wordmark}</View>
       {showTagline ? (
         <>
-          <Text className="text-white text-sm font-bold tracking-[3px] uppercase opacity-80 mt-3">
+          <Text className="text-white/70 text-[11px] font-bold tracking-[0.22em] uppercase mt-3">
             {t("splash.tagline")}
           </Text>
           <View className="w-10 h-1 bg-brand-sun-yellow/40 rounded-full mt-3" />

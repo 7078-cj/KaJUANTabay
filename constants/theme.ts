@@ -20,4 +20,14 @@ export const colors = {
   brandRed: "#d32f2f",
   outline: "#919099",
   outlineVariant: "#46464e",
+  midnightAuraTop: "#26224f",
+  midnightAuraMid: "#181538",
+  midnightAuraBottom: "#0b0e22",
 } as const;
+
+/** Midnight Aura — deep navy to purplish-navy gradient for auth screens */
+export const MIDNIGHT_AURA_GRADIENT = [
+  colors.midnightAuraTop,
+  colors.midnightAuraMid,
+  colors.midnightAuraBottom,
+] as const;

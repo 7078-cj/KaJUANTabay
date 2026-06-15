@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
 import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { DriverDetailsSheet } from "@/components/map/DriverDetailsSheet";
-import { LeafletMap } from "@/components/map/LeafletMap";
+import { LeafletMap, type LeafletMapHandle } from "@/components/map/LeafletMap";
 import { Icon } from "@/components/ui/Icon";
 import destinations from "@/data/destinations.json";
 import drivers from "@/data/drivers.json";
@@ -25,6 +25,7 @@ export default function RadarScreen() {
   const [selectedDestination, setSelectedDestination] = useState<(typeof destinations)[number] | null>(null);
   const [assistanceMode, setAssistanceMode] = useState(false);
   const [selectedDriverId, setSelectedDriverId] = useState<number | null>(null);
+  const mapRef = useRef<LeafletMapHandle>(null);
 
   const center = location ? toLatLng(location) : null;
   const regionId = center ? detectRegion(center.lat, center.lng) : "metro_manila";
@@ -146,6 +147,7 @@ export default function RadarScreen() {
         <View className="flex-1 min-h-[200px] mb-3 mx-5 relative">
           {isGps && location && center ? (
             <LeafletMap
+              ref={mapRef}
               className="flex-1 h-full"
               center={center}
               markers={markers}
@@ -157,17 +159,39 @@ export default function RadarScreen() {
             <GpsMapPlaceholder loading={loading} error={error} onRetry={refresh} />
           )}
           {isGps ? (
-            <View className="absolute bottom-3 right-3 gap-2">
-              <Pressable className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center">
-                <Icon name="open-in-full" color={colors.onSurfaceVariant} size={20} />
-              </Pressable>
-              <Pressable
-                onPress={refresh}
-                className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center"
-              >
-                <Icon name="my-location" color={colors.brandOrange} size={22} />
-              </Pressable>
-            </View>
+            <>
+              <View className="absolute top-3 right-3 gap-2">
+                <Pressable
+                  onPress={() => mapRef.current?.zoomIn()}
+                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
+                >
+                  <Icon name="add" color="#fff" size={20} />
+                </Pressable>
+                <Pressable
+                  onPress={() => mapRef.current?.zoomOut()}
+                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
+                >
+                  <Icon name="remove" color="#fff" size={20} />
+                </Pressable>
+              </View>
+              <View className="absolute bottom-3 right-3 gap-2">
+                <Pressable
+                  onPress={() => mapRef.current?.fitToContent()}
+                  className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center"
+                >
+                  <Icon name="open-in-full" color={colors.onSurfaceVariant} size={20} />
+                </Pressable>
+                <Pressable
+                  onPress={() => {
+                    if (center) mapRef.current?.recenter(center, 14);
+                    else refresh();
+                  }}
+                  className="w-11 h-11 rounded-full bg-brand-navy/90 border border-white/15 items-center justify-center"
+                >
+                  <Icon name="my-location" color={colors.brandOrange} size={22} />
+                </Pressable>
+              </View>
+            </>
           ) : null}
         </View>
 

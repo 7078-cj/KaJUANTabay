@@ -9,7 +9,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 type Edge = "top" | "bottom" | "left" | "right";
 
-type ScreenContainerProps = {
+export type ScreenContainerProps = {
   children: React.ReactNode;
   scroll?: boolean;
   keyboardAvoiding?: boolean;

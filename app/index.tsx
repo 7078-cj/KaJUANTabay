@@ -1,54 +1,55 @@
-import { Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Href, router } from "expo-router";
 import { Logo } from "@/components/brand/Logo";
-import { HomeIndicator } from "@/components/layout/HomeIndicator";
-import { ScreenContainer } from "@/components/layout/ScreenContainer";
+import { AuthScreenShell } from "@/components/layout/AuthScreenShell";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import splashData from "@/data/splash.json";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { colors } from "@/constants/theme";
+import { useLanguage } from "@/contexts/LanguageContext";
+import splashData from "@/data/splash.json";
+import { Href, router } from "expo-router";
+import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const statKeys = ["splash.statActiveJuans", "splash.statRoutesToday", "splash.statSafetyScore"] as const;
+const statLabelKeys = ["splash.statSuperJuans", "splash.statKaJuanders", "splash.statImpact"] as const;
 
 export default function SplashScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useLanguage();
 
   return (
-    <ScreenContainer scroll fill className="bg-brand-navy" bottomPadding={0}>
-      <ScreenContent className="flex-1 justify-between py-10" style={{ paddingTop: insets.top + 20 }}>
-        <View className="w-full items-center py-6">
+    <AuthScreenShell scroll fill bottomPadding={0}>
+      <ScreenContent className="flex-1 justify-between py-8" style={{ paddingTop: insets.top + 16 }}>
+        <View className="w-full items-center py-4">
           <Logo size="lg" showTagline />
         </View>
 
-        <View className="w-full flex-1 justify-center gap-6">
-          <Text className="text-white/50 text-sm font-bold tracking-[3px] uppercase text-center">
+        <View className="w-full flex-1 justify-center gap-5 px-1">
+          <Text className="text-white/45 text-[11px] font-bold tracking-[0.25em] uppercase text-center">
             {t("splash.analyticsTitle")}
           </Text>
-          <View className="w-full gap-5">
+          <View className="w-full gap-4">
             {splashData.stats.map((stat, index) => (
-              <View key={stat.label} className="w-full bg-surface-container-low/50 rounded-2xl p-6 min-h-[96px] flex-row items-center justify-between border border-white/10">
+              <View
+                key={stat.label}
+                className="w-full bg-white/[0.04] rounded-2xl p-5 min-h-[88px] flex-row items-center justify-between border border-white/10"
+              >
                 <View>
-                  <Text className="text-white text-4xl font-black">{stat.value}</Text>
-                  <Text className="text-brand-sun-yellow text-sm font-bold uppercase tracking-widest mt-2">
-                    {t(statKeys[index] ?? stat.label)}
+                  <Text className="text-white text-4xl font-black tracking-tight">{stat.value}</Text>
+                  <Text className="text-white/55 text-[11px] font-bold uppercase tracking-[0.18em] mt-2">
+                    {t(statLabelKeys[index] ?? "splash.statSuperJuans")}
                   </Text>
                 </View>
-                <Icon name={stat.icon as "groups"} color={colors.onSurface} size={32} />
+                <Icon name={stat.icon as "groups"} color={colors.onSurface} size={30} />
               </View>
             ))}
           </View>
         </View>
 
-        <View className="w-full pt-6">
+        <View className="w-full pt-4" style={{ paddingBottom: Math.max(insets.bottom, 16) }}>
           <Button title={t("splash.cta")} onPress={() => router.push("/dashboard-selection" as Href)} className="w-full" />
-          <Text className="text-white/50 text-lg text-center mt-6 font-medium">{t("splash.footer")}</Text>
-          <HomeIndicator />
+          <Text className="text-white/45 text-sm text-center mt-5 font-medium">{t("splash.footer")}</Text>
         </View>
       </ScreenContent>
-    </ScreenContainer>
+    </AuthScreenShell>
   );
 }

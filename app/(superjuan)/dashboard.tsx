@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { TabHeader } from "@/components/layout/TabHeader";
 import { ScreenContainer } from "@/components/layout/ScreenContainer";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { GpsMapPlaceholder } from "@/components/map/GpsMapPlaceholder";
-import { LeafletMap } from "@/components/map/LeafletMap";
+import { LeafletMap, type LeafletMapHandle } from "@/components/map/LeafletMap";
 import { MapLegend } from "@/components/map/MapLegend";
 import { Icon } from "@/components/ui/Icon";
 import dashboardData from "@/data/superjuan-dashboard.json";
@@ -16,6 +16,7 @@ import { colors } from "@/constants/theme";
 export default function SuperJuanDashboardScreen() {
   const { location, isGps, loading, error, refresh } = useUserLocation();
   const [isOnline, setIsOnline] = useState(dashboardData.isOnline);
+  const mapRef = useRef<LeafletMapHandle>(null);
 
   const center = location ? toLatLng(location) : null;
 
@@ -79,6 +80,7 @@ export default function SuperJuanDashboardScreen() {
           {isGps && center ? (
             <>
               <LeafletMap
+                ref={mapRef}
                 className="flex-1 h-full"
                 center={center}
                 markers={mapMarkers}
@@ -87,15 +89,24 @@ export default function SuperJuanDashboardScreen() {
               />
               <MapLegend items={dashboardData.legend} />
               <View className="absolute right-3 top-3 gap-2">
-                <Pressable className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center">
+                <Pressable
+                  onPress={() => mapRef.current?.zoomIn()}
+                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
+                >
                   <Icon name="add" color="#fff" size={20} />
                 </Pressable>
-                <Pressable className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center">
+                <Pressable
+                  onPress={() => mapRef.current?.zoomOut()}
+                  className="w-9 h-9 rounded-lg bg-black/60 border border-white/10 items-center justify-center"
+                >
                   <Icon name="remove" color="#fff" size={20} />
                 </Pressable>
               </View>
               <Pressable
-                onPress={refresh}
+                onPress={() => {
+                  if (center) mapRef.current?.recenter(center, 14);
+                  else refresh();
+                }}
                 className="absolute bottom-3 right-3 w-11 h-11 rounded-xl bg-brand-orange items-center justify-center"
               >
                 <Icon name="my-location" color="#fff" size={22} />

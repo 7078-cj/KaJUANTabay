@@ -1,11 +1,49 @@
 {
   "networkLabel": "Central Luzon & Metro Manila Network",
+  "regionIIILabel": "Region III Network",
   "title": "JuanRoute Planner",
-  "description": "Find optimal PUV routes across the metro and Central Luzon with real-time fare estimates.",
-  "departure": "Apalit Bus Terminal, Pampanga",
-  "destination": "",
+  "description": "Seamless multi-modal transitions for the Central Luzon transport corridor.",
+  "defaultDeparture": "SM Clark, Pampanga",
   "destinationPlaceholder": "Search Destination...",
   "totalDuration": "90 min total (to Manila)",
+  "regionIII": {
+    "totalDuration": "45 min total",
+    "legs": [
+      {
+        "id": 1,
+        "tag": "LEG 01",
+        "route": "Route: Clark Main",
+        "detail": "Wait at Clark Gate (Bay 2)",
+        "duration": "~20 min",
+        "location": "Bay 2",
+        "crowd": "Low crowd",
+        "legIcon": "star-outline"
+      },
+      {
+        "id": "transfer-1",
+        "type": "transfer",
+        "label": "• TRANSFER - 5 MIN WALK •"
+      },
+      {
+        "id": 2,
+        "tag": "LEG 02",
+        "route": "UV: Dau Interlink",
+        "detail": "Bay 12, Main Concourse",
+        "duration": "~20 min",
+        "location": "Bay 12",
+        "crowd": "Moderate",
+        "legIcon": "directions-bus"
+      }
+    ],
+    "fare": {
+      "matrixLabel": "OFFICIAL LTFRB MATRIX SYNC",
+      "standard": 42,
+      "discounted": 33.5,
+      "standardLabel": "Regular passengers",
+      "discountedLabel": "PWD, Senior & Student",
+      "updatedAgo": "Updated 2 mins ago"
+    }
+  },
   "legs": [
     {
       "id": 1,
@@ -15,19 +53,12 @@
       "duration": "~10 min",
       "location": "Apalit Terminal",
       "crowd": "Low crowd",
-      "active": true,
-      "region": "Central Luzon"
+      "legIcon": "star-outline"
     },
     {
-      "id": 2,
-      "tag": "TRANSFER",
-      "route": "3 MIN WALK",
-      "detail": "Transfer at San Fernando Overpass Terminal",
-      "duration": "~3 min",
-      "location": "San Fernando",
-      "crowd": "Moderate",
-      "active": false,
-      "region": "Central Luzon"
+      "id": "transfer-1",
+      "type": "transfer",
+      "label": "• TRANSFER - 3 MIN WALK •"
     },
     {
       "id": 3,
@@ -37,19 +68,12 @@
       "duration": "~55 min",
       "location": "NLEX",
       "crowd": "Low crowd",
-      "active": false,
-      "region": "Expressway"
+      "legIcon": "directions-bus"
     },
     {
-      "id": 4,
-      "tag": "TRANSFER",
-      "route": "5 MIN WALK",
-      "detail": "Transfer at Balintawak Terminal",
-      "duration": "~5 min",
-      "location": "Balintawak",
-      "crowd": "High crowd",
-      "active": false,
-      "region": "Metro Manila"
+      "id": "transfer-2",
+      "type": "transfer",
+      "label": "• TRANSFER - 5 MIN WALK •"
     },
     {
       "id": 5,
@@ -59,8 +83,7 @@
       "duration": "~17 min",
       "location": "EDSA",
       "crowd": "Moderate",
-      "active": false,
-      "region": "Metro Manila"
+      "legIcon": "directions-bus"
     }
   ],
   "intraApalit": [
@@ -70,9 +93,9 @@
       "route": "Route: Apalit Poblacion Loop",
       "detail": "Apalit Market → Municipal Hall → Chapel",
       "duration": "~12 min",
-      "fare": 13,
+      "location": "Apalit Market",
       "crowd": "Low crowd",
-      "region": "Central Luzon"
+      "legIcon": "star-outline"
     },
     {
       "id": "A2",
@@ -80,21 +103,35 @@
       "route": "Route: Apalit → Minalin",
       "detail": "Apalit Terminal → Minalin Town Proper",
       "duration": "~18 min",
-      "fare": 15,
+      "location": "Apalit Terminal",
       "crowd": "Low crowd",
-      "region": "Central Luzon"
-    },
-    {
-      "id": "A3",
-      "tag": "LOCAL 03",
-      "route": "Route: Apalit → Sto. Tomas",
-      "detail": "Apalit Terminal → Sto. Tomas, Pampanga",
-      "duration": "~20 min",
-      "fare": 15,
-      "crowd": "Low crowd",
-      "region": "Central Luzon"
+      "legIcon": "directions-bus"
     }
   ],
+  "defaultFare": {
+    "matrixLabel": "OFFICIAL LTFRB MATRIX SYNC",
+    "standard": 42,
+    "discounted": 33.5,
+    "standardLabel": "Regular passengers",
+    "discountedLabel": "PWD, Senior & Student",
+    "updatedAgo": "Updated 2 mins ago"
+  },
+  "metroFare": {
+    "matrixLabel": "OFFICIAL LTFRB MATRIX SYNC",
+    "standard": 180,
+    "discounted": 144,
+    "standardLabel": "Regular passengers",
+    "discountedLabel": "PWD, Senior & Student",
+    "updatedAgo": "Updated 2 mins ago"
+  },
+  "localFare": {
+    "matrixLabel": "OFFICIAL LTFRB MATRIX SYNC",
+    "standard": 15,
+    "discounted": 12,
+    "standardLabel": "Regular passengers",
+    "discountedLabel": "PWD, Senior & Student",
+    "updatedAgo": "Updated 2 mins ago"
+  },
   "fareMatrix": {
     "standard": 15,
     "student": 12,

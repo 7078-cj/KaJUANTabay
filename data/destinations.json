@@ -58,6 +58,20 @@
     "region": "Central Luzon"
   },
   {
+    "name": "SM Clark, Pampanga",
+    "address": "M.A. Roxas Ave, Clark Freeport Zone, Pampanga",
+    "lat": 15.1852,
+    "lng": 120.5974,
+    "region": "Central Luzon"
+  },
+  {
+    "name": "Dau Interlink",
+    "address": "Dau, Mabalacat, Pampanga",
+    "lat": 15.165,
+    "lng": 120.578,
+    "region": "Central Luzon"
+  },
+  {
     "name": "Clark International Airport",
     "address": "Basa Air Base Rd, Mabalacat, Pampanga",
     "lat": 15.18556,

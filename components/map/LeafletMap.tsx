@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";
 
@@ -28,6 +28,13 @@ type LeafletMapProps = {
   className?: string;
 };
 
+export type LeafletMapHandle = {
+  zoomIn: () => void;
+  zoomOut: () => void;
+  recenter: (nextCenter?: { lat: number; lng: number }, nextZoom?: number) => void;
+  fitToContent: () => void;
+};
+
 function buildMapHtml(
   center: { lat: number; lng: number },
   zoom: number,
@@ -49,8 +56,18 @@ function buildMapHtml(
     html, body, #map { margin:0; padding:0; height:100%; width:100%; background:#1a1c1c; }
     .leaflet-container { background:#1a1c1c; font-family: Inter, sans-serif; }
     .leaflet-div-icon { background: transparent !important; border: none !important; }
-    .marker-user { background:#ffc107; width:18px; height:18px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 12px rgba(255,193,7,.8); }
-    .marker-user-driver { background:#e53935; width:18px; height:18px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 12px rgba(229,57,53,.85); }
+    .marker-user {
+      background:#ffc107; width:18px; height:18px; border-radius:50%; border:3px solid #fff;
+      box-shadow:0 0 12px rgba(255,193,7,.8);
+      animation:pulseUser 1.5s infinite;
+    }
+    .marker-user-driver {
+      background:#e53935; width:18px; height:18px; border-radius:50%; border:3px solid #fff;
+      box-shadow:0 0 12px rgba(229,57,53,.85);
+      animation:pulseUserDriver 1.5s infinite;
+    }
+    @keyframes pulseUser { 0%,100%{ box-shadow:0 0 0 0 rgba(255,193,7,.8);} 50%{ box-shadow:0 0 0 12px rgba(255,193,7,0);} }
+    @keyframes pulseUserDriver { 0%,100%{ box-shadow:0 0 0 0 rgba(229,57,53,.85);} 50%{ box-shadow:0 0 0 12px rgba(229,57,53,0);} }
     .marker-passenger { background:#90caf9; width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 6px rgba(144,202,249,.7); }
     .marker-pwd { background:#ffc107; width:16px; height:16px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 14px rgba(255,193,7,.95); animation: pulsePwd 1.5s infinite; }
     @keyframes pulsePwd { 0%,100%{ box-shadow:0 0 0 0 rgba(255,193,7,.8);} 50%{ box-shadow:0 0 0 10px rgba(255,193,7,0);} }
@@ -137,7 +154,15 @@ function buildMapHtml(
       });
     }
 
-    const map = L.map('map', { zoomControl: false });
+    const map = L.map('map', {
+      zoomControl: false,
+      touchZoom: true,
+      doubleClickZoom: true,
+      scrollWheelZoom: false,
+      boxZoom: false,
+      minZoom: 10,
+      maxZoom: 19,
+    });
     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; OpenStreetMap',
       maxZoom: 19
@@ -162,22 +187,57 @@ function buildMapHtml(
       map.setView([config.center.lat, config.center.lng], config.zoom);
     }
 
+    window.leafletMap = map;
+    window.mapZoomIn = function() {
+      if (window.leafletMap) window.leafletMap.zoomIn();
+    };
+    window.mapZoomOut = function() {
+      if (window.leafletMap) window.leafletMap.zoomOut();
+    };
+    window.mapRecenter = function(lat, lng, zoomLevel) {
+      if (!window.leafletMap || typeof lat !== 'number' || typeof lng !== 'number') return;
+      window.leafletMap.setView(
+        [lat, lng],
+        typeof zoomLevel === 'number' ? zoomLevel : window.leafletMap.getZoom()
+      );
+    };
+    window.mapFitContent = function() {
+      if (!window.leafletMap) return;
+      var bounds = [];
+      (config.markers || []).forEach(function(m) { bounds.push([m.lat, m.lng]); });
+      (config.route || []).forEach(function(p) { bounds.push([p.lat, p.lng]); });
+      if (bounds.length > 1) {
+        window.leafletMap.fitBounds(bounds, { padding: [48, 48], maxZoom: 16 });
+      } else if (bounds.length === 1) {
+        window.leafletMap.setView(bounds[0], 15);
+      }
+    };
+
     setTimeout(function() { map.invalidateSize(); }, 100);
   </script>
 </body>
 </html>`;
 }
 
-export function LeafletMap({
-  center,
-  zoom = 14,
-  markers = [],
-  route = [],
-  assistanceMode = false,
-  userMarkerStyle = "commuter",
-  onMarkerPress,
-  className = "",
-}: LeafletMapProps) {
+export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(function LeafletMap(
+  {
+    center,
+    zoom = 14,
+    markers = [],
+    route = [],
+    assistanceMode = false,
+    userMarkerStyle = "commuter",
+    onMarkerPress,
+    className = "",
+  },
+  ref,
+) {
+  const webViewRef = useRef<WebView>(null);
+  const centerRef = useRef(center);
+  const defaultZoomRef = useRef(zoom);
+  centerRef.current = center;
+  defaultZoomRef.current = zoom;
+
   const mapConfig = useMemo(
     () => JSON.stringify({ center, zoom, markers, route, assistanceMode, userMarkerStyle }),
     [center.lat, center.lng, zoom, markers, route, assistanceMode, userMarkerStyle],
@@ -188,9 +248,29 @@ export function LeafletMap({
     [mapConfig, center, zoom, markers, route, assistanceMode, userMarkerStyle],
   );
 
+  const inject = (script: string) => {
+    webViewRef.current?.injectJavaScript(`${script}; true;`);
+  };
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      zoomIn: () => inject("window.mapZoomIn && window.mapZoomIn()"),
+      zoomOut: () => inject("window.mapZoomOut && window.mapZoomOut()"),
+      recenter: (nextCenter, nextZoom) => {
+        const c = nextCenter ?? centerRef.current;
+        const z = nextZoom ?? defaultZoomRef.current;
+        inject(`window.mapRecenter && window.mapRecenter(${c.lat}, ${c.lng}, ${z})`);
+      },
+      fitToContent: () => inject("window.mapFitContent && window.mapFitContent()"),
+    }),
+    [],
+  );
+
   return (
     <View className={`overflow-hidden rounded-2xl ${className}`}>
       <WebView
+        ref={webViewRef}
         key={mapConfig}
         originWhitelist={["*"]}
         source={{ html }}
@@ -211,4 +291,4 @@ export function LeafletMap({
       />
     </View>
   );
-}
+});

@@ -1,28 +1,31 @@
 {
   "greeting": "Welcome, Juan!",
-  "description": "Empowering commuters, drivers, and operators across the network with safe and dignified transport.",
-  "sectionTitle": "Choose Your Dashboard",
+  "description": "Empowering Filipino commuters with a transparent and efficient transport ecosystem.",
+  "sectionTitle": "CHOOSE YOUR DASHBOARD",
   "roles": [
     {
       "id": "commuter",
       "number": "01",
       "title": "KaJuander Dashboard",
       "description": "Commuters & Riders",
-      "route": "/login/commuter"
+      "route": "/login/commuter",
+      "accent": "orange"
     },
     {
       "id": "driver",
       "number": "02",
       "title": "SuperJuan Dashboard",
       "description": "Drivers & Conductors",
-      "route": "/login/superjuan"
+      "route": "/login/superjuan",
+      "accent": "yellow"
     },
     {
       "id": "operator",
       "number": "03",
       "title": "Partner Dashboard",
       "description": "Transport Operators",
-      "route": "/login/partner"
+      "route": "/login/partner",
+      "accent": "gold"
     }
   ],
   "supportPrefix": "Need help?",

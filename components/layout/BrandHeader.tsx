@@ -18,7 +18,7 @@ export function BrandHeader({ showBack, onBack }: BrandHeaderProps) {
 
   return (
     <View
-      className="w-full bg-brand-navy/70 border-b border-white/5 px-6 flex-row items-center"
+      className="w-full bg-transparent px-6 flex-row items-center"
       style={{ paddingTop: insets.top, height: HEADER_BODY + insets.top }}
     >
       {showBack ? (

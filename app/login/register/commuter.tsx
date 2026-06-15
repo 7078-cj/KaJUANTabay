@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Pressable, Text, View } from "react-native";
 import { Href, router } from "expo-router";
 import { AppHeader } from "@/components/layout/AppHeader";
-import { ScreenContainer } from "@/components/layout/ScreenContainer";
+import { AuthScreenShell } from "@/components/layout/AuthScreenShell";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -37,7 +37,7 @@ export default function RegisterCommuterScreen() {
   };
 
   return (
-    <ScreenContainer scroll fill keyboardAvoiding>
+    <AuthScreenShell scroll fill keyboardAvoiding>
       <AppHeader title="Create Account" subtitle="KaJuander Registration" showBack onBack={() => router.back()} />
       <ScreenContent className="flex-1 py-6 pb-8 w-full">
         <Text className="text-white text-4xl font-black mb-2">Join KaJUANTabay</Text>
@@ -54,6 +54,6 @@ export default function RegisterCommuterScreen() {
           </Text>
         </Pressable>
       </ScreenContent>
-    </ScreenContainer>
+    </AuthScreenShell>
   );
 }

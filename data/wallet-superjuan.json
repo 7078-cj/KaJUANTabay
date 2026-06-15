@@ -3,14 +3,59 @@
   "verified": true,
   "savePoints": 2840,
   "savePointsNote": "+120 pts from last trip",
+  "savePointsProgress": 68,
   "gasolinaPoints": 4720,
   "gasolinaTier": "Gold Tier",
-  "rewardsFrom": "Gold — 4,720 pts",
-  "rewardsTo": "Platinum 5,000",
-  "rewardsProgress": 94.4,
+  "gasolinaNote": "1 pt per liter",
+  "gasolinaProgress": 72,
+  "tier": {
+    "current": "Gold",
+    "points": 4720,
+    "next": "Platinum",
+    "pointsAway": 280,
+    "rangeMin": 4000,
+    "rangeMax": 5000
+  },
   "metrics": [
-    { "label": "Trips", "value": "47.2" },
-    { "label": "Streak", "value": "12" },
-    { "label": "Saved", "value": "₱320" }
+    { "value": "47.2", "label": "Liters filled" },
+    { "value": "12", "label": "Fill-ups" },
+    { "value": "₱320", "label": "Saved" }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "title": "Cash In - QR Payment",
+      "date": "Today, 10:30 AM",
+      "kind": "qr",
+      "amount": 56
+    },
+    {
+      "id": "2",
+      "title": "Petron - San Fernando, Pampanga",
+      "date": "Yesterday, 5:12 PM",
+      "kind": "fuel",
+      "amount": -1500
+    },
+    {
+      "id": "3",
+      "title": "Transfer from Operator",
+      "date": "22 Oct, 11:00 AM",
+      "kind": "credit",
+      "amount": 5000
+    },
+    {
+      "id": "4",
+      "title": "Load Promo - Globe",
+      "date": "21 Oct, 09:45 AM",
+      "kind": "load",
+      "amount": -99
+    },
+    {
+      "id": "5",
+      "title": "Bonus Reward Redemption",
+      "date": "20 Oct, 02:15 PM",
+      "kind": "reward",
+      "amount": 250
+    }
   ]
 }

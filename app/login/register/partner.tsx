@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Pressable, Text } from "react-native";
 import { Href, router } from "expo-router";
 import { AppHeader } from "@/components/layout/AppHeader";
-import { ScreenContainer } from "@/components/layout/ScreenContainer";
+import { AuthScreenShell } from "@/components/layout/AuthScreenShell";
 import { ScreenContent } from "@/components/layout/ScreenContent";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -39,7 +39,7 @@ export default function RegisterPartnerScreen() {
   };
 
   return (
-    <ScreenContainer scroll fill keyboardAvoiding>
+    <AuthScreenShell scroll fill keyboardAvoiding>
       <AppHeader title="Partner Registration" subtitle="Transport Operators" showBack onBack={() => router.back()} />
       <ScreenContent className="flex-1 py-6 pb-8 w-full">
         <Text className="text-white text-4xl font-black mb-2">Register Company</Text>
@@ -56,6 +56,6 @@ export default function RegisterPartnerScreen() {
           </Text>
         </Pressable>
       </ScreenContent>
-    </ScreenContainer>
+    </AuthScreenShell>
   );
 }
