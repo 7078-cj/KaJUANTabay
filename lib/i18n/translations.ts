@@ -14,7 +14,7 @@ export const translations: Record<Language, TranslationTree> = {
       loading: "Loading…",
     },
     splash: {
-      analyticsTitle: "Live Network Pulse",
+      analyticsTitle: "Live Network Analytics",
       cta: "Start Your Journey",
       footer: "Powered by KaJUANTabay",
       tagline: "Sumakay nang may Kaantabay",
@@ -23,15 +23,15 @@ export const translations: Record<Language, TranslationTree> = {
       statImpact: "Total Social Impact",
     },
     dashboard: {
-      greeting: "Welcome, KaJuander!",
+      greeting: "Welcome, Juan!",
       description: "Choose your dashboard to begin your journey across Metro Manila and Central Luzon.",
       sectionTitle: "Select Your Role",
       supportPrefix: "Need help?",
       supportLink: "Contact Support",
       roles: {
-        commuter: { title: "Commuter", description: "Track PUVs, plan routes, and manage your JuanWallet." },
-        superjuan: { title: "SuperJuan", description: "Driver hub for earnings, fuel credit, and your digital ID." },
-        operator: { title: "Partner Operator", description: "Monitor fleet, roster, treasury, and compliance." },
+        commuter: { title: "KaJuander", description: "Commuters & Riders." },
+        superjuan: { title: "SuperJuan", description: "Drivers & Conductors." },
+        operator: { title: "Partner Operator", description: "Transport Operators." },
       },
     },
     tabs: {
@@ -153,7 +153,7 @@ export const translations: Record<Language, TranslationTree> = {
       loading: "Naglo-load…",
     },
     splash: {
-      analyticsTitle: "Live na Pulso ng Network",
+      analyticsTitle: "Live Network Analytics",
       cta: "Simulan ang Biyahe",
       footer: "Pinapagana ng KaJUANTabay",
       tagline: "Sumakay nang may Kaantabay",
@@ -162,15 +162,15 @@ export const translations: Record<Language, TranslationTree> = {
       statImpact: "Kabuuang Social Impact",
     },
     dashboard: {
-      greeting: "Maligayang pagdating, KaJuander!",
+      greeting: "Maligayang pagdating, Juan!",
       description: "Piliin ang iyong dashboard para simulan ang biyahe sa Metro Manila at Central Luzon.",
       sectionTitle: "Piliin ang Iyong Role",
       supportPrefix: "Kailangan ng tulong?",
       supportLink: "Makipag-ugnayan sa Support",
       roles: {
-        commuter: { title: "Commuter", description: "Subaybayan ang PUV, magplano ng ruta, at pamahalaan ang JuanWallet." },
-        superjuan: { title: "SuperJuan", description: "Driver hub para sa kita, fuel credit, at digital ID." },
-        operator: { title: "Partner Operator", description: "Subaybayan ang fleet, roster, treasury, at compliance." },
+        commuter: { title: "KaJuander", description: "Commuters & Riders." },
+        superjuan: { title: "SuperJuan", description: "Drivers & Conductors." },
+        operator: { title: "Partner Operator", description: "Transport Operators." },
       },
     },
     tabs: {
