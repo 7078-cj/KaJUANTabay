@@ -25,7 +25,7 @@ export const translations: Record<Language, TranslationTree> = {
     dashboard: {
       greeting: "Welcome, Juan!",
       description: "Choose your dashboard to begin your journey across Metro Manila and Central Luzon.",
-      sectionTitle: "Select Your Role",
+      sectionTitle: "Choose Your Dashboard",
       supportPrefix: "Need help?",
       supportLink: "Contact Support",
       roles: {
@@ -164,7 +164,7 @@ export const translations: Record<Language, TranslationTree> = {
     dashboard: {
       greeting: "Maligayang pagdating, Juan!",
       description: "Piliin ang iyong dashboard para simulan ang biyahe sa Metro Manila at Central Luzon.",
-      sectionTitle: "Piliin ang Iyong Role",
+      sectionTitle: "Piliin ang Iyong Dashboard",
       supportPrefix: "Kailangan ng tulong?",
       supportLink: "Makipag-ugnayan sa Support",
       roles: {
